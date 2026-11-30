@@ -10,7 +10,10 @@ import java.util.Scanner;
 public abstract class Log {
     private static final File ARQUIVO = new File("log/log.txt");
 
-    public static void gravar(String texto) throws Exception {
+    /*@ public behavior
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void gravar(/*@ nullable @*/ String texto) throws Exception {
         try {
             // Certifique-se de que o diretório do arquivo existe, sem recriar se já existir
             File parentDir = ARQUIVO.getParentFile();
@@ -30,10 +33,16 @@ public abstract class Log {
         }
     }
 
+    /*@ public behavior
+      @   ensures \result != null;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
     public static List<String> ler() throws Exception {
         List<String> textos = new ArrayList<>();
         try {
             Scanner scan = new Scanner(ARQUIVO);
+            // O OpenJML não delimita as alterações feitas pelo Scanner.
+            //@ loop_writes \everything;
             while (scan.hasNextLine()) {
                 textos.add(scan.nextLine());
             }
