@@ -7,7 +7,7 @@ public abstract class Pessoa implements Serializable{
     private String contato;
 
     
-    public Pessoa(String nome, String contato) {
+    public /*@ pure @*/ Pessoa(String nome, String contato) {
         this.nome = nome;
         this.contato = contato;
     }
