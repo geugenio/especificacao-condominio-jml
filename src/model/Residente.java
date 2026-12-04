@@ -80,6 +80,10 @@ public class Residente extends Pessoa {
         this.veiculos = veiculos;
     }
 
+    /*@ also public behavior
+      @   ensures \result.startsWith("Residente [bloco=");
+      @   ensures \result.endsWith("]");
+      @*/
     @Override
     public String toString() {
         return "Residente [bloco=" + bloco + ", apartamento=" + apartamento + ", dataNascimento=" + dataNascimento
