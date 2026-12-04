@@ -23,7 +23,10 @@ public abstract class Validadores {
     @*/
     public static boolean ValidaContato(String contato)
     {
+        //@ ghost String contatoOriginal = contato;
         contato = contato.trim().replace("(", "").replace(")", "").replace("-", "").replace(" ", "");
+        //@ assert contato.matches("\\d{11}") == contatoOriginal.matches(
+        //@     "[\\x00-\\x20]*+(?:[ ()-]*+[0-9]){11}[ ()-]*+[\\x00-\\x20]*+");
         return contato.length() == 11 && contato.matches("\\d{11}");
     }
 
@@ -44,7 +47,10 @@ public abstract class Validadores {
         return placa.matches(regexAntigo) || placa.matches(regexMercosul);
     }
 
-    /*@ public static model pure boolean temFormatoPlaca(String placa) {
+    /*@ public normal_behavior
+      @   requires placa != null;
+      @   //-RAC@ ensures \result == placa.placaAposNormalizacao();
+      @ public static model pure boolean temFormatoPlaca(String placa) {
       @     String placaNormalizada = placa.trim().replace("-", "").toUpperCase();
       @     return placaNormalizada.matches("[A-Z]{3}(?:[0-9]{4}|[0-9][A-Z][0-9]{2})");
       @ }
