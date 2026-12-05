@@ -134,7 +134,10 @@ public abstract class Ser {
         }
     }
 
-    public static void salvarReserva(List<Reserva> lista) throws Exception{
+    /*@ public behavior
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarReserva(/*@ nullable @*/ List<Reserva> lista) throws Exception{
         try {
             ARQUIVO_RESERVA.getParentFile().mkdirs();
 
@@ -147,7 +150,7 @@ public abstract class Ser {
         }
     }
 
-    public static List<Reserva> lerReservas() throws Exception{
+    public static /*@ nullable @*/ List<Reserva> lerReservas() throws Exception{
         try {
             if (ARQUIVO_RESERVA.exists() && ARQUIVO_RESERVA.isFile()) {
                 ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_RESERVA));

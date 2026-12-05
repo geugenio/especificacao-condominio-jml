@@ -41,6 +41,7 @@ public class Reserva implements Serializable{
         this.residente = residente;
     }
 
+    //@ public normal_behavior
     //@ ensures \result == area;
     public /*@ spec_pure @*/ String getArea() {
         return area;
@@ -53,6 +54,7 @@ public class Reserva implements Serializable{
         this.area = area;
     }
 
+    //@ public normal_behavior
     //@ ensures \result == dataReserva;
     public /*@ spec_pure @*/ LocalDate getDataReserva() {
         return dataReserva;

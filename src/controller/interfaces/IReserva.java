@@ -6,6 +6,13 @@ import java.util.List;
 import model.Reserva;
 
 public interface IReserva {
+    //@ public model instance nullable List<Reserva> listaDeReservas;
+
+    //@ public behavior
+    //-RAC@ requires listaDeReservas == null || (\forall \bigint i;
+    //-RAC@     0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
+    //+RAC@ requires listaDeReservas == null || (\forall int i;
+    //+RAC@     0 <= i && i < listaDeReservas.size(); listaDeReservas.get(i) != null);
     public abstract void adicionarReserva(Reserva reserva) throws Exception;
     public abstract List<String> listarDatasOcupadasPorArea(String area);
     public abstract boolean pesquisarDisponibilidadePorData(LocalDate data, String area);

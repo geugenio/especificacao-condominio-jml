@@ -1,0 +1,17 @@
+package java.time;
+
+import java.io.Serializable;
+import java.time.chrono.ChronoLocalDate;
+import java.time.temporal.Temporal;
+import java.time.temporal.TemporalAdjuster;
+
+public final class LocalDate implements Temporal, TemporalAdjuster, ChronoLocalDate, Serializable {
+    //@ also public normal_behavior
+    public /*@ spec_pure @*/ long toEpochDay();
+
+    /*@ also public normal_behavior
+      @   ensures \result == (obj instanceof LocalDate &&
+      @       toEpochDay() == ((LocalDate) obj).toEpochDay());
+      @*/
+    public /*@ spec_pure @*/ boolean equals(/*@ nullable @*/ Object obj);
+}
