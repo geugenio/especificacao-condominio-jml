@@ -1,23 +1,10 @@
 package java.util;
 
 public final class OptionalInt {
-    //-RAC@ public model instance boolean presente;
-    //-RAC@ public model instance int valor;
+    //@ public model instance boolean presente;
+    //@ public model instance int valor;
 
     //@ public normal_behavior
-    //-RAC@   ensures \result == presente;
-    public /*@ spec_pure @*/ boolean isPresent();
-
-    /*-RAC@ public normal_behavior
-      @   requires presente;
-      @   ensures \result == valor;
-      @ also public exceptional_behavior
-      @   requires !presente;
-      @   signals_only NoSuchElementException;
-      @*/
-    public /*@ spec_pure @*/ int getAsInt();
-
-    //@ public normal_behavior
-    //-RAC@   ensures \result == (presente ? valor : other);
+    //@   ensures \result == (presente ? valor : other);
     public /*@ spec_pure @*/ int orElse(int other);
 }

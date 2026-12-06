@@ -31,7 +31,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@// Does not specify preserving order
     //@   requires pred != null;
     //@   ensures \result != null;
-    //-RAC@   ensures \fresh(\result);
+    //@   ensures \fresh(\result);
     //@   ensures \forall int i; 0 <= i < \result.values.length; pred.test(\result.values[i]);
     //@   ensures \forall int i; 0 <= i < \result.values.length; (\exists int j; 0 <= j < this.values.length; \result.values[i] == this.values[j]);
     //@   ensures \forall int i; 0 <= i < values.length; pred.test(this.values[i]) ==> (\exists int j; 0 <= j < \result.values.length; \result.values[j] == this.values[i]);
@@ -66,7 +66,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@ public normal_behavior
     //@   requires func != null;
     //@   ensures \result != null;
-    //-RAC@   ensures \fresh(\result);
+    //@   ensures \fresh(\result);
     //@   ensures \result.values.length == this.values.length;
     // FIXME @   ensures func instanceof Function.NoNulls ==> \forall int i; 0 <= i < values.length; \result.values[i] != null;
     //@   // ensures \forall int i; 0 <= i < values.length; \result.values[i] == func.apply(values[i]); // FIXME - not translated properly yet
@@ -75,15 +75,15 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
     //@ public normal_behavior
     //@   ensures \result != null;
-    //-RAC@   ensures \result.values.length == values.length;
-    //-RAC@   ensures (\forall int i; 0<=i && i<values.length; \result.values[i] == func.applyAsInt(values[i]));
+    //@   ensures \result.values.length == values.length;
+    //@   ensures (\forall int i; 0<=i && i<values.length; \result.values[i] == func.applyAsInt(values[i]));
     //@ pure
     IntStream mapToInt(ToIntFunction<? super T> func);
 
     //@ public normal_behavior
     //@   ensures \result != null;
-    //-RAC@   ensures \result.values.length == values.length;
-    //-RAC@   ensures (\forall int i; 0<=i && i<values.length; \result.values[i] == func.applyAsLong(values[i]));
+    //@   ensures \result.values.length == values.length;
+    //@   ensures (\forall int i; 0<=i && i<values.length; \result.values[i] == func.applyAsLong(values[i]));
     //@ pure
     LongStream mapToLong(ToLongFunction<? super T> func);
 
@@ -94,7 +94,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     DoubleStream flatMapToDouble(Function<? super T, ? extends DoubleStream> func);
     Stream<T> distinct();
     Stream<T> sorted();
-    /*-RAC@ public behavior
+    /*@ public behavior
       @   requires comparator != null;
       @   ensures \result != null;
       @   ensures \result.values.length == \old(values.length);
@@ -142,20 +142,20 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@   requires collector != null;
     //@   assignable collector.content;
     //@   ensures \result != null;
-    //-RAC@   ensures \fresh(\result); // FIXME - not always true
-    // -RAC@ also public normal_behavior
-    // -RAC@   requires collector != null;
-    // -RAC@   requires collector == Collectors.toList();
-    // -RAC@   assignable collector.content;
-    // -RAC@   ensures \result instanceof java.util.List ==> ((java.util.List)\result).values == this.values;
-    // -RAC@   ensures \result instanceof java.util.Set ==> ((java.util.Set)\result).values == this.values;
+    //@   ensures \fresh(\result); // FIXME - not always true
+    // also public normal_behavior
+    //   requires collector != null;
+    //   requires collector == Collectors.toList();
+    //   assignable collector.content;
+    //   ensures \result instanceof java.util.List ==> ((java.util.List)\result).values == this.values;
+    //   ensures \result instanceof java.util.Set ==> ((java.util.Set)\result).values == this.values;
     <R, A> R collect(Collector<? super T, A, R> collector);
 
     java.util.Optional<T> min(java.util.Comparator<? super T> comparator);
     java.util.Optional<T> max(java.util.Comparator<? super T> comparator);
 
     //@ public normal_behavior
-    //-RAC@   ensures \result == values.length;
+    //@   ensures \result == values.length;
     //@ pure
     long count();
 
@@ -193,8 +193,8 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
     //@ public normal_behavior
     //@   ensures \result != null;
-    //-RAC@   ensures (\result.value == null) <==> (values.length == 0);
-    //-RAC@   ensures \result.value != null ==> (\exists int i; 0 <= i < values.length; \result.value == values[i]);
+    //@   ensures (\result.value == null) <==> (values.length == 0);
+    //@   ensures \result.value != null ==> (\exists int i; 0 <= i < values.length; \result.value == values[i]);
     //@ pure
     java.util.Optional<T> findAny();
 
@@ -208,7 +208,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
     //@ public normal_behavior
     //@   ensures \result != null;
-    //-RAC@   ensures \fresh(\result);
+    //@   ensures \fresh(\result);
     //@   ensures \result.values.length == 1;
     //@   ensures \result.values[0] == t;
     //@ pure
@@ -216,7 +216,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
 
     //@ public normal_behavior
     //@   ensures \result != null;
-    //-RAC@   ensures \fresh(\result);
+    //@   ensures \fresh(\result);
     //@   ensures \result.values.length == elements.length;
     //@   ensures (\forall int i; 0 <= i < elements.length; \result.values[i] == elements[i]);
     //@ pure

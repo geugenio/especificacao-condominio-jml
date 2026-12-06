@@ -9,11 +9,10 @@ import java.util.Scanner;
 
 public abstract class Log {
     private static final File ARQUIVO = new File("log/log.txt");
-    //-RAC@ private static invariant ARQUIVO != null && \typeof(ARQUIVO) == \type(File);
+    //@ private static invariant ARQUIVO != null && \typeof(ARQUIVO) == \type(File);
 
     /*@ public behavior
-      @   //-RAC@ assignable FileWriter.estadoDosArquivos;
-      @   signals_only Exception;
+      @   assignable FileWriter.estadoDosArquivos;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
     public static void gravar(/*@ nullable @*/ String texto) throws Exception {

@@ -9,14 +9,21 @@ public interface IReserva {
     //@ public model instance nullable List<Reserva> listaDeReservas;
 
     //@ public behavior
-    //-RAC@ requires listaDeReservas == null || (\forall \bigint i;
-    //-RAC@     0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
-    //+RAC@ requires listaDeReservas == null || (\forall int i;
-    //+RAC@     0 <= i && i < listaDeReservas.size(); listaDeReservas.get(i) != null);
+    //@ requires listaDeReservas == null || (\forall \bigint i;
+    //@     0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
     public abstract void adicionarReserva(Reserva reserva) throws Exception;
     public abstract List<String> listarDatasOcupadasPorArea(String area);
+
+    //@ public behavior
+    //@ requires listaDeReservas == null || (\forall \bigint i;
+    //@     0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
     public abstract boolean pesquisarDisponibilidadePorData(LocalDate data, String area);
     public abstract void cancelarReserva(int id) throws Exception;
+
+    //@ public behavior
+    //@ requires listaDeReservas != null && (\forall \bigint i;
+    //@     0 <= i && i < listaDeReservas.values.length;
+    //@     listaDeReservas.values[i] != null && listaDeReservas.values[i].residente.cpf != null);
     public abstract List<Reserva> buscarReservasPorNomeCpf(String cpfResidente);
     public abstract List<String> listarTodasReservas();
     public abstract int gerarIdReserva();

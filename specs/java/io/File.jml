@@ -67,7 +67,7 @@ public class File implements Serializable, Comparable<File> {
     /*@ pure */ public boolean isHidden();
 
     public boolean mkdir();
-    /*-RAC@ public behavior
+    /*@ public behavior
       @   requires \typeof(this) == \type(File);
       @   assignable FileWriter.estadoDosArquivos;
       @ also public behavior
@@ -80,7 +80,7 @@ public class File implements Serializable, Comparable<File> {
     public /*@ non_null*/ File getAbsoluteFile();
     public /*@ non_null*/ File getCanonicalFile() throws IOException;
 
-    /*-RAC@ public behavior
+    /*@ public behavior
       @   requires \typeof(this) == \type(File);
       @   assignable \nothing;
       @   ensures \result == null || \typeof(\result) == \type(File);

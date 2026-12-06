@@ -3,12 +3,12 @@ package java.io;
 
 public class PrintWriter extends Writer{
 
-    //-RAC@ model public non_null String outputText; in outputBytes;
+    //@ model public non_null String outputText; in outputBytes;
 
     protected /*@ spec_public nullable @*/ Writer out;
     //@ in objectState;
 
-    /*-RAC@ public normal_behavior
+    /*@ public normal_behavior
       @   requires w != null;
       @   assignable \nothing;
       @   ensures out == w;
@@ -18,6 +18,12 @@ public class PrintWriter extends Writer{
     public PrintWriter(OutputStream o);
     public PrintWriter(OutputStream o,boolean b);
     public void flush();
+
+    /*@ also public code behavior
+      @   requires \typeof(this) == \type(PrintWriter)
+      @       && out != null && \typeof(out) == \type(FileWriter);
+      @   assignable objectState, out.objectState, FileWriter.estadoDosArquivos;
+      @*/
     public void close();
     public boolean checkError();
     protected void setError();
@@ -44,7 +50,7 @@ public class PrintWriter extends Writer{
     public void println(double d);
     public void println(char[] ca);
 
-    /*-RAC@ public code behavior
+    /*@ public code behavior
       @   requires \typeof(this) == \type(PrintWriter) && out != null && \typeof(out) == \type(FileWriter);
       @   assignable objectState, out.objectState, FileWriter.estadoDosArquivos;
       @   ensures out == \old(out);

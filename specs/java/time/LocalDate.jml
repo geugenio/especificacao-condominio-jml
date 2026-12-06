@@ -6,20 +6,12 @@ import java.time.temporal.Temporal;
 import java.time.temporal.TemporalAdjuster;
 
 public final class LocalDate implements Temporal, TemporalAdjuster, ChronoLocalDate, Serializable {
-    private /*@ spec_public @*/ final int year;
-    private /*@ spec_public @*/ final short month;
-    private /*@ spec_public @*/ final short day;
-
     //@ also public normal_behavior
     public /*@ spec_pure @*/ long toEpochDay();
 
     /*@ also public normal_behavior
-      @   //-RAC@ ensures \result == (obj instanceof LocalDate
-      @   //-RAC@     && year == ((LocalDate) obj).year
-      @   //-RAC@     && month == ((LocalDate) obj).month
-      @   //-RAC@     && day == ((LocalDate) obj).day);
-      @   //+RAC@ ensures \result == (obj instanceof LocalDate
-      @   //+RAC@     && toEpochDay() == ((LocalDate) obj).toEpochDay());
+      @   ensures \result == (obj instanceof LocalDate
+      @       && toEpochDay() == ((LocalDate) obj).toEpochDay());
       @*/
     public /*@ spec_pure @*/ boolean equals(/*@ nullable @*/ Object obj);
 }

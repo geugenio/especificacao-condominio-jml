@@ -39,12 +39,12 @@ public class Object {
     //@ model public final \datagroup privateState; in objectState;
     
     // This \string represents the value that will be produced by toString()
-    //-RAC@ model public instance \string modelString; in objectState;
+    //@ model public instance \string modelString; in objectState;
     
     // This \string represents the value acucmulated by CharSequence and its derived classes, 
     // and also by Appendable and its derived classes -- it would be nice if this could be the same
     // as modelString but it is possible for derived classes to have these be different values
-    //-RAC@ model public instance \string chars; in objectState;
+    //@ model public instance \string chars; in objectState;
 
 
     /** The Object that has a field pointing to this Object.
@@ -74,11 +74,11 @@ public class Object {
       @*/
     public final /*@ spec_pure non_null */ Class<?> getClass();
 
-    //-RAC@ public model int theHashCode; in objectState;
+    //@ public model int theHashCode; in objectState;
 
     //@ public normal_behavior
     //@     assignable privateState;
-    //-RAC@ ensures \result == theHashCode;  
+    //@ ensures \result == theHashCode;
     //@ also public code normal_behavior
     //@     assignable privateState;
     //@     ensures \result == System.identityHashCode(this);
@@ -91,7 +91,7 @@ public class Object {
       @     requires obj != null;
       @     assignable \nothing;
       @     ensures (* result is true when obj is "equal to" this object *);
-      @     //-RAC@ ensures \result <==> (uniqueHash == obj.uniqueHash);
+      @     ensures \result <==> (uniqueHash == obj.uniqueHash);
       @  also
       @   public normal_behavior
       @     requires this == obj;
@@ -117,9 +117,9 @@ public class Object {
       @   assignable \nothing;
       @   ensures \elemtype(\typeof(\result)) == \elemtype(\typeof(this));
       @*/
-    //-RAC@ also public normal_behavior
-    //-RAC@    assignable \nothing;
-    //-RAC@    ensures \fresh(\result) && \result != this; // Assuming this is true for arrays
+    //@ also public normal_behavior
+    //@    assignable \nothing;
+    //@    ensures \fresh(\result) && \result != this; // Assuming this is true for arrays
 
     /*@ also public code normal_behavior
       @   requires this instanceof Cloneable;
@@ -201,14 +201,13 @@ public class Object {
     //@ pure
     protected /*@ non_null */ Object clone() throws CloneNotSupportedException;
 
-    /*-RAC@   public behavior
+    /*@   public behavior
     @     signals_only RuntimeException;
     @ also public code normal_behavior
     @     assignable \nothing;
     @     ensures \result.chars == modelString;
     @     ensures (* \result is a string representation of this object *);
     @*/
-    /*+RAC@ public code normal_behavior requires true; */
     public /*@ non_null @*/ String toString();
 
     //@ public normal_behavior

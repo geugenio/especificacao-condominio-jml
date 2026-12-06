@@ -42,7 +42,7 @@ public final class String
     implements java.io.Serializable, Comparable<String>, CharSequence
 {
     // Cada método modelo verifica o formato após as etapas indicadas, com o locale padrão.
-    /*-RAC@ public normal_behavior
+    /*@ public normal_behavior
       @   reads objectState, Locale.defaultLocale;
       @ public model spec_pure helper boolean placaAposNormalizacao();
       @ public normal_behavior
@@ -57,9 +57,9 @@ public final class String
 
     public static final Comparator<String> CASE_INSENSITIVE_ORDER;
 
-    //-RAC@ public normal_behavior
-    //-RAC@   ensures true;
-    //-RAC@ static_initializer
+    //@ public normal_behavior
+    //@   ensures true;
+    //@ static_initializer
     
     //---------------------------------------------------------------------
     // Constructors (and their helpers)
@@ -67,14 +67,14 @@ public final class String
 
     //@ initially !isInterned(this);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @      ensures chars.length == 0;
       @*/
     public /*@ pure @*/ String();
 
     //@  public normal_behavior
     //@   requires original != null;
-    //-RAC@   ensures chars == original.chars;
+    //@   ensures chars == original.chars;
     //@
     //@ also public exceptional_behavior
     //@   requires original == null;
@@ -84,8 +84,8 @@ public final class String
 
     /*@  public normal_behavior
       @   requires value != null;
-      @   //-RAC@ ensures this.chars.length == value.length;
-      @   //-RAC@ ensures (\forall int i; 0 <= i < value.length; this.chars[i] == value[i]);
+      @   ensures this.chars.length == value.length;
+      @   ensures (\forall int i; 0 <= i < value.length; this.chars[i] == value[i]);
       @
       @ also public exceptional_behavior
       @   requires value == null;
@@ -112,9 +112,9 @@ public final class String
       @             && 0 <= offset 
       @             && (offset + count) <= value.length
       @             && 0 <= count;
-      @   //-RAC@ ensures CharSequence.equal(chars,0,value,offset,count);
-      @   //-RAC@ ensures chars.length == count;
-      @   //-RAC@ ensures (offset == 0 && count == value.length) ==> CharSequence.equal(chars,value);
+      @   ensures CharSequence.equal(chars,0,value,offset,count);
+      @   ensures chars.length == count;
+      @   ensures (offset == 0 && count == value.length) ==> CharSequence.equal(chars,value);
       @*/
     public /*@ pure @*/ String(char[] value, int offset, int count)
         throws StringIndexOutOfBoundsException, NullPointerException;
@@ -129,9 +129,9 @@ public final class String
       @             && 0 <= offset 
       @             && (offset + count) < ascii.length
       @             && 0 <= count;
-      @   //-RAC@ ensures chars.length == count;
-      @   //-RAC@ ensures (\forall int i; 0 <= i && i < count;
-      @   //-RAC@             (chars[i] == byteToChar(hibyte, ascii[i+offset])));
+      @   ensures chars.length == count;
+      @   ensures (\forall int i; 0 <= i && i < count;
+      @               (chars[i] == byteToChar(hibyte, ascii[i+offset])));
       @ also
       @  public exceptional_behavior
       @   requires ascii != null
@@ -152,9 +152,9 @@ public final class String
     /** @deprecated as of 1.1 */
     /*@  public normal_behavior
       @   requires ascii != null;
-      @   //-RAC@ ensures chars.length == ascii.length;
-      @   //-RAC@ ensures (\forall int i;  0 <= i && i < ascii.length;
-      @   //-RAC@           chars[i] == byteToChar(hibyte, ascii[i]));
+      @   ensures chars.length == ascii.length;
+      @   ensures (\forall int i;  0 <= i && i < ascii.length;
+      @             chars[i] == byteToChar(hibyte, ascii[i]));
       @
       @ also public exceptional_behavior
       @   requires ascii == null;
@@ -254,7 +254,7 @@ public final class String
       @ public behavior
       @   requires bytes != null && charsetName != null;
       @   requires supportedEncoding(charsetName);
-      @   //-RAC@ ensures chars.length <= bytes.length;
+      @   ensures chars.length <= bytes.length;
       @   // ensures chars is the translation of bytes
       @*/
     public /*@ pure @*/ String(byte[] bytes, String charsetName)
@@ -262,7 +262,7 @@ public final class String
 
     /*@ public normal_behavior
       @   requires buffer != null;
-      @   //-RAC@ ensures this.chars == buffer.chars;
+      @   ensures this.chars == buffer.chars;
       @
       @ also public exceptional_behavior
       @   requires buffer == null;
@@ -277,7 +277,7 @@ public final class String
     //---------------------------------------------------------------------
 
     /* @ public normal_behavior
-      @   //-RAC@ ensures \result == s.chars.length;
+      @   ensures \result == s.chars.length;
       @
       @ public static model spec_pure helper int length(String s);
       @*/
@@ -293,9 +293,9 @@ public final class String
       @ //also public normal_behavior
       @ //  requires 0 <= index && index < chars.length;
       @ //  ensures \result == chars[index];
-      @ //-RAC@ also public exceptional_behavior
-      @ //-RAC@  requires index < 0 || index >= chars.length;
-      @ //-RAC@  signals_only StringIndexOutOfBoundsException;
+      @ also public exceptional_behavior
+      @  requires index < 0 || index >= chars.length;
+      @  signals_only StringIndexOutOfBoundsException;
       @*/
     public /*@ strictly_pure helper @*/ char charAt(int index)
         throws StringIndexOutOfBoundsException;
@@ -307,7 +307,7 @@ public final class String
       @             && dst != null
       @             && dst.length >= dstBegin + (srcEnd - srcBegin);
       @   modifies dst[dstBegin .. dstBegin+srcEnd-srcBegin-1];
-      @   //-RAC@ ensures CharSequence.equal(chars,srcBegin,dst,dstBegin,srcEnd-srcBegin);
+      @   ensures CharSequence.equal(chars,srcBegin,dst,dstBegin,srcEnd-srcBegin);
       @ also
       @  public exceptional_behavior
       @   requires (srcBegin < 0
@@ -379,7 +379,7 @@ public final class String
 
     /*@  public normal_behavior
       @   requires  (* charset is a supporting encoding *);
-      @   //-RAC@ ensures \fresh(\result);
+      @   ensures \fresh(\result);
       @   ensures (\forall int i; 0 <= i && i < \result.length;
       @                    (* \result[i] is the byte at position i of the 
       @                       conversion of this string's chars using charset *));
@@ -397,9 +397,9 @@ public final class String
       @*/
     public /*@ pure @*/ byte /*@ non_null @*/ [] getBytes();
 
-    /*-RAC@ public normal_behavior
+    /*@ public normal_behavior
       @   requires s1 != null & s2 != null;
-      @   //-RAC@ ensures \result == (s1.chars == s2.chars);
+      @   ensures \result == (s1.chars == s2.chars);
       @ also public normal_behavior
       @   requires s1 == s2;
       @   ensures \result;
@@ -412,15 +412,15 @@ public final class String
       //@ spec_pure
       //@ public static model helper boolean equals(nullable String s1, nullable String s2);
 
-    //-RAC@ axiom (\forall String s,ss; s != null && ss != null; equals(s,ss) ==> s.chars.length == ss.chars.length);
+    //@ axiom (\forall String s,ss; s != null && ss != null; equals(s,ss) ==> s.chars.length == ss.chars.length);
 
     // @ axiom (\forall String s,ss; equals(s,ss) ==> equals(ss,s));  // FIXME - causes matching loop?
 
-    //-RAC@ axiom (\forall String s1,s2,s3; equals(s1,s2) ==> (equals(s1,s3) <==> equals(s2,s3)));
+    //@ axiom (\forall String s1,s2,s3; equals(s1,s2) ==> (equals(s1,s3) <==> equals(s2,s3)));
 
     //@ also public normal_behavior
     //@       requires anObject != null && (anObject instanceof String);
-    //-RAC@   ensures \result <==> (this.chars == ((String)anObject).chars);
+    //@   ensures \result <==> (this.chars == ((String)anObject).chars);
     //@ also public normal_behavior
     //@       requires !(anObject instanceof String);
     //@       ensures !\result;
@@ -428,7 +428,7 @@ public final class String
 
     //@ public normal_behavior
     //@   requires sb != null;
-    //-RAC@   ensures \result <==> (this.chars == sb.chars);
+    //@   ensures \result <==> (this.chars == sb.chars);
     //@
     //@ also public exceptional_behavior
     //@   requires sb == null;
@@ -485,7 +485,7 @@ public final class String
     public boolean equalsIgnoreCase(String anotherString);
 
     // FIXME - overly complicated for esc?
-    /* -RAC@
+    /*
       @ public normal_behavior
       @   requires s1 != null && s2 != null;
       @   {|
@@ -513,7 +513,7 @@ public final class String
                                               char[] s2);  
       @*/
 
-    /* -RAC@ FIXME
+    /* FIXME
       @  public normal_behavior
       @   requires s1 != null && s2 != null;
       @   {|
@@ -546,16 +546,16 @@ public final class String
     // FIXME - what about locale
     /*@ also public normal_behavior
       @   requires anotherString != null;
-      @   //-RAC@ {|
-      @   //-RAC@     requires this.chars == anotherString.chars;
-      @   //-RAC@     ensures \result == 0;
-      @   //-RAC@   also
-      @   //-RAC@     requires this.chars < anotherString.chars;
-      @   //-RAC@     ensures \result < 0;
-      @   //-RAC@   also
-      @   //-RAC@     requires  anotherString.chars < this.chars;
-      @   //-RAC@     ensures \result > 0;
-      @   //-RAC@ |}
+      @   {|
+      @       requires this.chars == anotherString.chars;
+      @       ensures \result == 0;
+      @     also
+      @       requires this.chars < anotherString.chars;
+      @       ensures \result < 0;
+      @     also
+      @       requires  anotherString.chars < this.chars;
+      @       ensures \result > 0;
+      @   |}
       @*/
     public /*@ pure @*/ int compareTo(String anotherString);
 
@@ -565,12 +565,12 @@ public final class String
       @   {|
       @       requires equalsIgnoreCase(str);
       @       ensures \result == 0;
-      @   //-RAC@  also
-      @   //-RAC@    requires lessThanIgnoreCase(this.chars, str.chars);
-      @   //-RAC@    ensures \result < 0;
-      @   //-RAC@  also
-      @   //-RAC@    requires lessThanIgnoreCase(str.chars, this.chars);
-      @   //-RAC@    ensures \result > 0;
+      @    also
+      @      requires lessThanIgnoreCase(this.chars, str.chars);
+      @      ensures \result < 0;
+      @    also
+      @      requires lessThanIgnoreCase(str.chars, this.chars);
+      @      ensures \result > 0;
       @   |}
       @*/
     public /*@ pure @*/ int compareToIgnoreCase(String str);
@@ -606,7 +606,7 @@ public final class String
                                                 int toffset, String other, 
                                                 int ooffset, int len);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires prefix != null && 0 <= toffset && toffset + prefix.chars.length <= this.chars.length;
       @   ensures \result <==> prefix.chars == this.chars.substring(toffset, toffset+prefix.chars.length);
       @ also
@@ -615,7 +615,7 @@ public final class String
       @*/
     public /*@ spec_pure @*/ boolean startsWith(String prefix, int toffset);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires prefix != null && prefix.chars.length <= this.chars.length;
       @   ensures \result <==> prefix.chars == this.chars.substring(0, prefix.chars.length);
       @   ensures \result <==> this.chars.startsWith(prefix.chars);
@@ -625,7 +625,7 @@ public final class String
       @*/
     public /*@ spec_pure @*/ boolean startsWith(String prefix);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires suffix != null && suffix.chars.length <= chars.length;
       @   ensures \result == (chars.tail(length() - suffix.length()) == suffix.chars);
       @  also
@@ -656,12 +656,12 @@ public final class String
       @     requires charAt((fromIndex < 0 ? 0 : fromIndex)) == ch;
       @     ensures \result == (fromIndex < 0 ? 0 : fromIndex);
       @   also
-      @     //-RAC@ ensures \result == -1 <==> (\forall int i; (fromIndex < 0 ? 0 : fromIndex) <= i < chars.length; chars[i] != ch);
-      @     //-RAC@ ensures \result != -1 <==> ((fromIndex < 0 ? 0 : fromIndex) <= \result < chars.length);
-      @     //-RAC@ ensures \result != -1  ==> (
-      @     //-RAC@            chars[\result] == ch &&
-      @     //-RAC@            (\forall int i; (fromIndex < 0 ? 0 : fromIndex) <= i < \result;
-      @     //-RAC@                 chars[i] != ch));
+      @     ensures \result == -1 <==> (\forall int i; (fromIndex < 0 ? 0 : fromIndex) <= i < chars.length; chars[i] != ch);
+      @     ensures \result != -1 <==> ((fromIndex < 0 ? 0 : fromIndex) <= \result < chars.length);
+      @     ensures \result != -1  ==> (
+      @                chars[\result] == ch &&
+      @                (\forall int i; (fromIndex < 0 ? 0 : fromIndex) <= i < \result;
+      @                     chars[i] != ch));
       @   |}
       @*/
     public /*@ pure @*/ int indexOf(int ch, int fromIndex);
@@ -689,11 +689,11 @@ public final class String
       @   //  requires charAt(fromIndex) != ch;
       @   //  ensures \result == lastIndexOf(ch, (int)(fromIndex - 1)); // FIXME - no recursive use
       @   also
-      @     //-RAC@ ensures \result == -1 <==> (\forall int i; 0 <= i <= fromIndex; chars[i] != ch);
+      @     ensures \result == -1 <==> (\forall int i; 0 <= i <= fromIndex; chars[i] != ch);
       @     ensures \result != -1 <==> (0 <= \result < fromIndex);
-      @     //-RAC@ ensures \result != -1 <==> (
-      @     //-RAC@            chars[\result] == ch &&
-      @     //-RAC@            (\forall int i; \result < i <= fromIndex; chars[i] != ch));
+      @     ensures \result != -1 <==> (
+      @                chars[\result] == ch &&
+      @                (\forall int i; \result < i <= fromIndex; chars[i] != ch));
       @   |}
       @ |}
       @*/
@@ -717,17 +717,17 @@ public final class String
       @     ensures \result == indexOf(str, 0);
       @   also
       @     requires 0 <= fromIndex && fromIndex < length();
-      @     //-RAC@ ensures \result == -1 <==>
-      @     //-RAC@           (\forall int i; 
-      @     //-RAC@                  fromIndex <= i &&  i + str.length() < length();
-      @     //-RAC@                  ! CharSequence.equal(chars,i,str.chars,0,str.length()));
+      @     ensures \result == -1 <==>
+      @               (\forall int i;
+      @                      fromIndex <= i &&  i + str.length() < length();
+      @                      ! CharSequence.equal(chars,i,str.chars,0,str.length()));
       @     ensures \result != -1 <==> 
       @            (fromIndex <= \result && \result + str.length() <= length());
-      @     //-RAC@ ensures \result != -1 <==>
-      @     //-RAC@          (CharSequence.equal(chars,\result,str.chars,0,str.length()) &&
-      @     //-RAC@           (\forall int i; 
-      @     //-RAC@                  fromIndex <= i &&  i + str.length() < length();
-      @     //-RAC@                  !CharSequence.equal(chars,i,str.chars,0,str.length())));
+      @     ensures \result != -1 <==>
+      @              (CharSequence.equal(chars,\result,str.chars,0,str.length()) &&
+      @               (\forall int i;
+      @                      fromIndex <= i &&  i + str.length() < length();
+      @                      !CharSequence.equal(chars,i,str.chars,0,str.length())));
       @   |}
       @*/
     public /*@ pure @*/ int indexOf(String str, int fromIndex);
@@ -756,16 +756,16 @@ public final class String
       @     ensures \result == -1;
       @   also
       @     requires 0 <= fromIndex < length();
-      @     //-RAC@ ensures \result == -1 <==>
-      @     //-RAC@           (\forall int i; 
-      @     //-RAC@                  0 <= i &&  i <= fromIndex;
-      @     //-RAC@                  ! CharSequence.equal(chars,i,str.chars,0,str.length()));
+      @     ensures \result == -1 <==>
+      @               (\forall int i;
+      @                      0 <= i &&  i <= fromIndex;
+      @                      ! CharSequence.equal(chars,i,str.chars,0,str.length()));
       @     ensures \result != -1 <==> (0 <= \result && \result <= fromIndex);
-      @     //-RAC@ ensures \result != -1 <==>
-      @     //-RAC@          (CharSequence.equal(chars,\result,str.chars,0,str.length()) &&
-      @     //-RAC@           (\forall int i; 
-      @     //-RAC@                  0 <= i &&  i <= fromIndex;
-      @     //-RAC@                  !CharSequence.equal(chars,i,str.chars,0,str.length())));
+      @     ensures \result != -1 <==>
+      @              (CharSequence.equal(chars,\result,str.chars,0,str.length()) &&
+      @               (\forall int i;
+      @                      0 <= i &&  i <= fromIndex;
+      @                      !CharSequence.equal(chars,i,str.chars,0,str.length())));
       @   |}
       @*/
     public /*@ pure @*/ int lastIndexOf(String str, int fromIndex);
@@ -777,10 +777,10 @@ public final class String
 //                        int fromIndex);
 
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires 0 <= beginIndex <= chars.length;
-      @   //-RAC@ ensures \result.chars.length == this.chars.length - beginIndex
-      @   //-RAC@      && (\result.chars == chars.tail(beginIndex));
+      @   ensures \result.chars.length == this.chars.length - beginIndex
+      @        && (\result.chars == chars.tail(beginIndex));
       @   ensures beginIndex == 0 ==> (this.chars == \result.chars);
       @ also
       @  public exceptional_behavior
@@ -790,11 +790,11 @@ public final class String
     public /*@ pure @*/ /*@ non_null @*/ String substring(int beginIndex)
       throws StringIndexOutOfBoundsException;
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires 0 <= beginIndex <= endIndex <= chars.length;
-      @   //-RAC@ ensures \result.chars.length == endIndex - beginIndex
-      @   //-RAC@      && \result.chars == chars.substring(beginIndex, endIndex);
-      @   //-RAC@ ensures beginIndex == 0 && endIndex == chars.length ==> this.chars == \result.chars;
+      @   ensures \result.chars.length == endIndex - beginIndex
+      @        && \result.chars == chars.substring(beginIndex, endIndex);
+      @   ensures beginIndex == 0 && endIndex == chars.length ==> this.chars == \result.chars;
       @ also
       @  public exceptional_behavior
       @   requires 0 > beginIndex
@@ -824,20 +824,20 @@ public final class String
     //@    old String n2 = s2 == null ? "null" : s2;
     // @       requires n1.length() + n2.length() <= Integer.MAX_VALUE; // FIXME - this is a nuisance to assume everywhere there is String concatenation
     //@       ensures \result.length() == n1.length() + n2.length();
-    //-RAC@   ensures \result.chars == n1.chars.append(n2.chars);
+    //@   ensures \result.chars == n1.chars.append(n2.chars);
     //@ public model static pure non_null String concat(nullable String s1, nullable String s2);
 
     /** This is the method version of the infix + operation */
     //@ public normal_behavior
     //@     requires str == null; 
-    //-RAC@     ensures \result.chars.length == this.chars.length + 4;
+    //@     ensures \result.chars.length == this.chars.length + 4;
     //@ also public normal_behavior
     //@     requires str != null; 
-    //-RAC@ ensures \result.chars.length == this.chars.length + str.chars.length;
-    //-RAC@ ensures \result.chars == this.chars.append(str.chars);
+    //@ ensures \result.chars.length == this.chars.length + str.chars.length;
+    //@ ensures \result.chars == this.chars.append(str.chars);
     public /*@ pure @*/ /*@ non_null @*/ String concat(/*@ nullable */ String str);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   ensures \result.chars.length == chars.length
       @            && (\forall int i; 0 <= i < chars.length;
       @                  \result.chars[i] 
@@ -849,8 +849,8 @@ public final class String
     // FIXME
     /*@  public normal_behavior
       @    ensures \result != null;
-      @    //-RAC@ ensures oldString == "-" && newString == ""
-      @    //-RAC@     ==> placaAposRemoverHifensEMaiusculas() == \result.placaAposMaiusculas();
+      @    ensures oldString == "-" && newString == ""
+      @        ==> placaAposRemoverHifensEMaiusculas() == \result.placaAposMaiusculas();
       @    // Para os argumentos literais dos validadores, cada padrão à direita
       @    // permite os separadores que ainda podem aparecer.
       @    ensures oldString == "." && newString == "" ==>
@@ -949,7 +949,7 @@ public final class String
     //@ pure helper
     public String[] split(/*@ non_null @*/ String regex);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires locale != null;
       @   ensures \result != null && \result.chars.length == chars.length;
       @   ensures (* \result == a lower case conversion of this using the 
@@ -958,14 +958,14 @@ public final class String
     public /*@ pure @*/
         String toLowerCase(/*@ non_null @*/ Locale locale);
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
           {
              return toLowerCase(Locale.getDefault());
           }
       @*/
     public /*@ pure @*/ String toLowerCase();
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   requires locale != null;
       @   ensures \result != null && \result.length() == length();
       @   ensures (* \result == an upper case conversion of this using the 
@@ -975,10 +975,10 @@ public final class String
         String toUpperCase(/*@ non_null @*/ Locale locale);
 
     //@ public normal_behavior
-    //-RAC@ ensures placaAposMaiusculas() == \result.matches("[A-Z]{3}(?:[0-9]{4}|[0-9][A-Z][0-9]{2})");
+    //@ ensures placaAposMaiusculas() == \result.matches("[A-Z]{3}(?:[0-9]{4}|[0-9][A-Z][0-9]{2})");
     public /*@ pure @*/ /*@ non_null @*/ String toUpperCase();
 
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   ensures placaAposNormalizacao() == \result.placaAposRemoverHifensEMaiusculas();
       @   // trim() retira os caracteres de U+0000 a U+0020 nas extremidades.
       @   ensures matches("[\\x00-\\x20]*+(?:[ .-]*+[0-9]){11}[ .-]*+[\\x00-\\x20]*+")
@@ -999,7 +999,7 @@ public final class String
       @*/
     public /*@ non_null @*/ String toString();
     
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @    assignable \nothing;
       @    ensures \result.length == chars.length;
       @    ensures \fresh(\result);
@@ -1020,7 +1020,7 @@ public final class String
       @    requires obj instanceof Character;
       @    ensures \result.length() == 1;
       @    ensures \result.charAt(0) == (char)(Character)obj;
-      @*//* FIXME -RAC@  also public behavior
+      @*//* FIXME  also public behavior
       @    requires obj != null;
       @    ensures equals(\result,obj.theString); 
       @*/
@@ -1029,8 +1029,8 @@ public final class String
     /*@ public normal_behavior
       @   requires data != null;
       @   ensures \result != null;
-      @   //-RAC@ ensures CharSequence.equal(\result.chars,data);
-      @   //-RAC@ ensures \fresh(\result);
+      @   ensures CharSequence.equal(\result.chars,data);
+      @   ensures \fresh(\result);
       @ also public exceptional_behavior
       @   requires data == null;
       @   signals_only NullPointerException;
@@ -1043,7 +1043,7 @@ public final class String
       @       && offset + count < data.length;
       @   ensures \fresh(\result);
       @   ensures \result != null; 
-      @   //-RAC@ ensures CharSequence.equal(\result.chars,0,data,offset,count);
+      @   ensures CharSequence.equal(\result.chars,0,data,offset,count);
 // FIXME - exceptions
       @*/
     public static /*@ pure @*/
@@ -1055,8 +1055,8 @@ public final class String
       @   requires 0 <= offset && 0 <= count && offset+count <= data.length;
       @   ensures \result != null;
       @   ensures \fresh(\result);
-      @   //-RAC@ ensures \result.chars.length == count;
-      @   //-RAC@ ensures CharSequence.equal(\result.chars,0,data,offset,count);
+      @   ensures \result.chars.length == count;
+      @   ensures CharSequence.equal(\result.chars,0,data,offset,count);
       @ also public exceptional_behavior
       @   requires data == null || offset < 0 || count < 0 ||
       @                            (offset+count)>data.length;
@@ -1073,8 +1073,8 @@ public final class String
       @   requires data != null;
       @   // FIXME ensures \result != null && equals(\result, String.valueOf(data));
       @   ensures \fresh(\result);
-      @   //-RAC@ ensures \result.chars.length == data.length;
-      @   //-RAC@ ensures CharSequence.equal(\result.chars,data);
+      @   ensures \result.chars.length == data.length;
+      @   ensures CharSequence.equal(\result.chars,data);
       @ also public exceptional_behavior
       @   requires data == null;
       @   signals_only NullPointerException;
@@ -1089,14 +1089,14 @@ public final class String
 
     /*@  public normal_behavior
       @   ensures \result != null;
-      @   //-RAC@ ensures \result.chars.length == 1 && \result.chars[0] == c;
+      @   ensures \result.chars.length == 1 && \result.chars[0] == c;
       @*/
     public static /*@ pure @*/ /*@ non_null @*/ String valueOf(char c);
 
     /* FIXME @  public normal_behavior
       @   ensures \result == Integer.toString(i,10);
       @   //ensures String.equals(\result, Integer.toString(i,10)); // FIXME - feasibility probloem with gitbug467
-      @   //-RAC@ ensures \result.chars.length <= 11;
+      @   ensures \result.chars.length <= 11;
       @*/
     public static /*@ pure @*/ /*@ non_null @*/ String valueOf(int i);
     
@@ -1120,7 +1120,7 @@ public final class String
     
     //@ model public static \datagroup interns;
     
-    /*-RAC@  public normal_behavior
+    /*@  public normal_behavior
       @   writes interns;
       @   ensures isInterned(\result);
       @   ensures equals(\result,this);

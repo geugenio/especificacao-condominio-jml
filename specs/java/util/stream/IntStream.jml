@@ -31,7 +31,7 @@ public interface IntStream extends BaseStream<Integer,IntStream> {
       public abstract <R> R collect(java.util.function.Supplier<R> supplier, java.util.function.ObjIntConsumer<R> consumer, java.util.function.BiConsumer<R, R> consumer2);
       public abstract int sum();
       public abstract java.util.OptionalInt min();
-      /*-RAC@ public behavior
+      /*@ public behavior
         @   old \seq<Integer> elementos = values;
         @   ensures \result != null;
         @   ensures \result.presente == (elementos.length > 0);

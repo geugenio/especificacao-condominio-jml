@@ -33,7 +33,7 @@ public abstract class Validadores {
     /*@ public normal_behavior
       @   requires placa != null;
       @   assignable \nothing;
-      @   ensures \result == \old(temFormatoPlaca(placa));
+      @   ensures \result == \old(placa.placaAposNormalizacao());
       @*/
     public static boolean ValidaPlaca(String placa)
     {
@@ -46,13 +46,4 @@ public abstract class Validadores {
         // Verifica se a placa corresponde a algum dos formatos
         return placa.matches(regexAntigo) || placa.matches(regexMercosul);
     }
-
-    /*@ public normal_behavior
-      @   requires placa != null;
-      @   //-RAC@ ensures \result == placa.placaAposNormalizacao();
-      @ public static model pure boolean temFormatoPlaca(String placa) {
-      @     String placaNormalizada = placa.trim().replace("-", "").toUpperCase();
-      @     return placaNormalizada.matches("[A-Z]{3}(?:[0-9]{4}|[0-9][A-Z][0-9]{2})");
-      @ }
-      @*/
 }

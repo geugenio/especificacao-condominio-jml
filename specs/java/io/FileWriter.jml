@@ -2,9 +2,9 @@ package java.io;
 
 public class FileWriter extends OutputStreamWriter {
     // Estado externo da escrita em arquivos para o ambiente padrão do projeto.
-    //-RAC@ public static model \datagroup estadoDosArquivos;
+    //@ public static model \datagroup estadoDosArquivos;
 
-    /*-RAC@ public behavior
+    /*@ public behavior
       @   requires arquivo == null || \typeof(arquivo) == \type(File);
       @   assignable estadoDosArquivos;
       @ also public behavior
