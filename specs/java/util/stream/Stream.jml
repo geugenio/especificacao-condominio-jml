@@ -32,6 +32,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@   requires pred != null;
     //@   ensures \result != null;
     //@   ensures \fresh(\result);
+    //@   ensures \result.values.length <= values.length;
     //@   ensures \forall int i; 0 <= i < \result.values.length; pred.test(\result.values[i]);
     //@   ensures \forall int i; 0 <= i < \result.values.length; (\exists int j; 0 <= j < this.values.length; \result.values[i] == this.values[j]);
     //@   ensures \forall int i; 0 <= i < values.length; pred.test(this.values[i]) ==> (\exists int j; 0 <= j < \result.values.length; \result.values[j] == this.values[i]);

@@ -15,6 +15,13 @@ public final class LocalDate implements Temporal, TemporalAdjuster, ChronoLocalD
       @*/
     public /*@ spec_pure @*/ boolean equals(/*@ nullable @*/ Object obj);
 
+    /*@ also public normal_behavior
+      @   requires other != null;
+      @   ensures other instanceof LocalDate
+      @       ==> \result == (toEpochDay() == ((LocalDate) other).toEpochDay());
+      @*/
+    public /*@ spec_pure @*/ boolean isEqual(ChronoLocalDate other);
+
     //@ also public normal_behavior
     //@ ensures \result != null;
     public /*@ pure @*/ String toString();

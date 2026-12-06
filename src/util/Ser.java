@@ -146,6 +146,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -163,6 +164,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/

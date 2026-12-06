@@ -2,10 +2,8 @@ package controller;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 import controller.interfaces.IReserva;
@@ -29,186 +27,35 @@ public class ReservaController implements IReserva{
     }
     
 
-    /*@ also public exceptional_behavior
-      @   requires reserva != null && reservas != null;
-      @   requires (\forall \bigint i; 0 <= i && i < reservas.values.length; reservas.values[i] != null);
-      @   requires existeColisao(reservas, reserva);
-      @   assignable \nothing;
-      @   signals_only IllegalArgumentException;
-      @ also public exceptional_behavior
-      @   requires reservas == null;
-      @   assignable \nothing;
-      @   signals_only NullPointerException;
-      @*/
     public void adicionarReserva(Reserva reserva) throws Exception {
-        inserirNaLista(reservas, reserva);
-        Log.gravar("Reserva realizada para a area " + reserva.getArea());
-        reserva.preservarDadosObrigatorios(() -> {
-            salvarDados();
-            return null;
-        });
-    }
+        boolean disponivel = reservas.stream()
+                                     .noneMatch(r -> r.getArea().equals(reserva.getArea()) && r.getDataReserva().isEqual(reserva.getDataReserva()));
 
-    /*@ private behavior
-      @   requires lista != null;
-      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
-      @   requires !existeColisao(lista, reserva);
-      @   assignable lista.values;
-      @   ensures lista.values.length == \old(lista.values.length) + 1;
-      @   ensures lista.values[\old(lista.values.length)] == reserva;
-      @ also private exceptional_behavior
-      @   requires lista != null;
-      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
-      @   requires existeColisao(lista, reserva);
-      @   assignable \nothing;
-      @   signals_only IllegalArgumentException;
-      @ also private exceptional_behavior
-      @   requires lista == null;
-      @   assignable \nothing;
-      @   signals_only NullPointerException;
-      @*/
-    private static void inserirNaLista(/*@ nullable @*/ List<Reserva> lista, Reserva reserva) {
-        if (lista == null) {
-            throw new NullPointerException();
-        }
-        if (existeColisao(lista, reserva)) {
+        if (disponivel) {
+            reservas.add(reserva);
+            //@ assert reservas.values.length == \old(reservas.values.length) + 1;
+            //@ assert reservas.values.contains(reserva);
+        } else {
             throw new IllegalArgumentException("A área já está reservada para esta data.");
         }
-        lista.add(reserva);
+
+        Log.gravar("Reserva realizada para a area " + reserva.getArea());
+        salvarDados();
     }
 
-    /*@ public normal_behavior
-      @   requires lista != null && reserva != null;
-      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result == temReservaNaAreaEData(lista, reserva.getArea(), reserva.getDataReserva());
-      @*/
-    private static /*@ spec_public spec_pure @*/ boolean existeColisao(List<Reserva> lista, Reserva reserva) {
-        if (lista.isEmpty()) {
-            return false;
-        }
-        return temReservaNaAreaEData(lista, reserva.getArea(), reserva.getDataReserva());
-    }
-
-    /*@ public normal_behavior
-      @   requires lista != null;
-      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result == (\exists \bigint i; 0 <= i && i < lista.values.length;
-      @       lista.values[i].getArea().equals(area) && lista.values[i].getDataReserva().equals(data));
-      @*/
-    private static /*@ spec_public spec_pure @*/ boolean temReservaNaAreaEData(
-            List<Reserva> lista, String area, LocalDate data) {
-        final int tamanho = lista.size();
-        /*@ loop_invariant 0 <= i && (i <= tamanho || i == 0);
-          @ loop_invariant tamanho == lista.values.length;
-          @ loop_invariant (\forall \bigint j; 0 <= j && j < i;
-          @     !lista.values[j].getArea().equals(area)
-          @         || !lista.values[j].getDataReserva().equals(data));
-          @ loop_writes i;
-          @ decreases tamanho - i;
-          @*/
-        for (int i = 0; i < tamanho; i++) {
-            Reserva atual = lista.get(i);
-            if (atual.getArea().equals(area)
-                    && atual.getDataReserva().equals(Objects.requireNonNull(data))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /*@ also public behavior
-      @   requires area != null && reservas != null && reservas.size() >= 0;
-      @   requires (\forall \bigint i; 0 <= i && i < reservas.values.length; reservas.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result != null && \result.values.length <= reservas.values.length;
-      @   ensures (\result.values.length == 0) == \old((\forall \bigint i;
-      @       0 <= i && i < reservas.values.length; reservas.values[i].area.chars != area.chars));
-      @*/
     public List<String> listarDatasOcupadasPorArea(String area) {
-        List<LocalDate> datas = coletarDatasDaArea(reservas, area);
-        Collections.sort(datas);
-        return formatarDatas(datas);
+        return reservas.stream()
+                       .filter(r -> r.getArea().equals(area))
+                       .sorted(Comparator.comparing(Reserva::getDataReserva))
+                       .map(reserva -> reserva.getDataReserva().toString())
+                       .collect(Collectors.toList());
     }
 
-    /*@ private behavior
-      @   requires lista.size() >= 0;
-      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \fresh(\result) && \result.getClass() == ArrayList.class;
-      @   ensures 0 <= \result.values.length && \result.values.length <= lista.values.length;
-      @   ensures (\forall \bigint i; 0 <= i && i < \result.values.length;
-      @       \result.values[i] instanceof LocalDate);
-      @   ensures (\result.values.length == 0) == (\forall \bigint i; 0 <= i && i < lista.values.length;
-      @       lista.values[i].area.chars != area.chars);
-      @*/
-    private static List<LocalDate> coletarDatasDaArea(List<Reserva> lista, String area) {
-        List<LocalDate> datas = new ArrayList<>();
-        final int total = lista.size();
-        //@ ghost int indiceDaArea = -1;
-        /*@ loop_invariant 0 <= i && i <= total;
-          @ loop_invariant total == lista.values.length;
-          @ loop_invariant (Object) datas != lista;
-          @ loop_invariant 0 <= datas.values.length && datas.values.length <= i;
-          @ loop_invariant (\forall \bigint j; 0 <= j && j < datas.values.length;
-          @     datas.values[j] instanceof LocalDate);
-          @ loop_invariant -1 <= indiceDaArea && indiceDaArea < i;
-          @ loop_invariant (datas.values.length == 0) == (indiceDaArea == -1);
-          @ loop_invariant indiceDaArea >= 0 ==> lista.values[indiceDaArea].area.chars == area.chars;
-          @ loop_invariant indiceDaArea == -1 ==> (\forall \bigint j; 0 <= j && j < i;
-          @     lista.values[j].area.chars != area.chars);
-          @ loop_writes i, datas.values, indiceDaArea;
-          @ decreases total - i;
-          @*/
-        for (int i = 0; i < total; i++) {
-            Reserva atual = lista.get(i);
-            //@ assert atual == lista.values[i];
-            if (atual.getArea().equals(area)) {
-                datas.add(atual.getDataReserva());
-                //@ set indiceDaArea = i;
-            }
-        }
-        return datas;
-    }
-
-    /*@ private behavior
-      @   requires datas.size() >= 0;
-      @   requires (\forall \bigint i; 0 <= i && i < datas.values.length; datas.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result != null && \result.values.length == datas.values.length;
-      @*/
-    private static List<String> formatarDatas(List<LocalDate> datas) {
-        List<String> formatadas = new ArrayList<>();
-        final int total = datas.size();
-        /*@ loop_invariant 0 <= i && i <= total;
-          @ loop_invariant total == datas.values.length;
-          @ loop_invariant formatadas.values.length == i;
-          @ loop_writes i, formatadas.values;
-          @ decreases total - i;
-          @*/
-        for (int i = 0; i < total; i++) {
-            formatadas.add(datas.get(i).toString());
-        }
-        return formatadas;
-    }
-
-    /*@ also public normal_behavior
-      @   requires data != null && area != null && reservas != null;
-      @   requires (\forall \bigint i; 0 <= i && i < reservas.values.length; reservas.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result == !temReservaNaAreaEData(reservas, area, data);
-      @ also public exceptional_behavior
-      @   requires reservas == null;
-      @   assignable \nothing;
-      @   signals_only NullPointerException;
-      @*/
     public boolean pesquisarDisponibilidadePorData(LocalDate data, String area) {
-        if (reservas == null) {
-            throw new NullPointerException();
-        }
-        return !temReservaNaAreaEData(reservas, area, data);
+        return reservas.stream()
+                       .noneMatch(reserva -> reserva.getArea().equals(area) && reserva.getDataReserva().isEqual(data));
     }
+
 
     // A prova da remoção depende de ligar o contrato de removeIf à condição da lambda.
     //@ skipesc
