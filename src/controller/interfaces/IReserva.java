@@ -12,6 +12,10 @@ public interface IReserva {
     //@ requires listaDeReservas == null || (\forall \bigint i;
     //@     0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
     public abstract void adicionarReserva(Reserva reserva) throws Exception;
+
+    //@ public behavior
+    //@ requires listaDeReservas != null && listaDeReservas.size() >= 0;
+    //@ requires (\forall \bigint i; 0 <= i && i < listaDeReservas.values.length; listaDeReservas.values[i] != null);
     public abstract List<String> listarDatasOcupadasPorArea(String area);
 
     //@ public behavior

@@ -2,8 +2,12 @@ package model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.concurrent.Callable;
 
 public class Reserva implements Serializable{
+    // Mantém a leitura das reservas gravadas antes da inclusão deste método.
+    private static final long serialVersionUID = -893212125901304724L;
+
     private /*@ spec_public @*/ int id;
     private /*@ spec_public @*/ Residente residente;
     private /*@ spec_public @*/ String area;
@@ -67,6 +71,29 @@ public class Reserva implements Serializable{
         this.dataReserva = dataReserva;
     }
 
+    /*@ public behavior
+      @   requires operacao != null;
+      @   ensures residente != null && area != null && dataReserva != null;
+      @   signals (Exception e) residente != null && area != null && dataReserva != null;
+      @*/
+    public final void preservarDadosObrigatorios(Callable<?> operacao) throws Exception {
+        Residente residenteAnterior = residente;
+        String areaAnterior = area;
+        LocalDate dataAnterior = dataReserva;
+        try {
+            operacao.call();
+        } finally {
+            if (residente == null) {
+                residente = residenteAnterior;
+            }
+            if (area == null) {
+                area = areaAnterior;
+            }
+            if (dataReserva == null) {
+                dataReserva = dataAnterior;
+            }
+        }
+    }
 
     /*@ also public behavior
       @   ensures \result.startsWith("Reserva [id=");

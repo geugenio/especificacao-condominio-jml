@@ -14,4 +14,8 @@ public final class LocalDate implements Temporal, TemporalAdjuster, ChronoLocalD
       @       && toEpochDay() == ((LocalDate) obj).toEpochDay());
       @*/
     public /*@ spec_pure @*/ boolean equals(/*@ nullable @*/ Object obj);
+
+    //@ also public normal_behavior
+    //@ ensures \result != null;
+    public /*@ pure @*/ String toString();
 }

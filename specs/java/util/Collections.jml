@@ -1,0 +1,15 @@
+package java.util;
+
+import java.time.LocalDate;
+
+public class Collections {
+    // Contrato da ordenação de datas usada no projeto.
+    /*@ public behavior
+      @   requires list != null && list.getClass() == ArrayList.class;
+      @   requires (\forall \bigint i; 0 <= i && i < list.values.length; list.values[i] instanceof LocalDate);
+      @   assignable list.objectState;
+      @   ensures list.values.length == \old(list.values.length);
+      @   ensures (\forall \bigint i; 0 <= i && i < list.values.length; list.values[i] instanceof LocalDate);
+      @*/
+    public static <T extends Comparable<? super T>> void sort(List<T> list);
+}

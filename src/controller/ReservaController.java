@@ -2,6 +2,7 @@ package controller;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -40,20 +41,40 @@ public class ReservaController implements IReserva{
       @   signals_only NullPointerException;
       @*/
     public void adicionarReserva(Reserva reserva) throws Exception {
-        if (reservas == null) {
+        inserirNaLista(reservas, reserva);
+        Log.gravar("Reserva realizada para a area " + reserva.getArea());
+        reserva.preservarDadosObrigatorios(() -> {
+            salvarDados();
+            return null;
+        });
+    }
+
+    /*@ private behavior
+      @   requires lista != null;
+      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
+      @   requires !existeColisao(lista, reserva);
+      @   assignable lista.values;
+      @   ensures lista.values.length == \old(lista.values.length) + 1;
+      @   ensures lista.values[\old(lista.values.length)] == reserva;
+      @ also private exceptional_behavior
+      @   requires lista != null;
+      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
+      @   requires existeColisao(lista, reserva);
+      @   assignable \nothing;
+      @   signals_only IllegalArgumentException;
+      @ also private exceptional_behavior
+      @   requires lista == null;
+      @   assignable \nothing;
+      @   signals_only NullPointerException;
+      @*/
+    private static void inserirNaLista(/*@ nullable @*/ List<Reserva> lista, Reserva reserva) {
+        if (lista == null) {
             throw new NullPointerException();
         }
-        if (existeColisao(reservas, reserva)) {
+        if (existeColisao(lista, reserva)) {
             throw new IllegalArgumentException("A área já está reservada para esta data.");
         }
-
-        //@ ghost int tamanhoAntesDaInsercao = reservas.size();
-        reservas.add(reserva);
-        //@ assert reservas.size() == (long) tamanhoAntesDaInsercao + 1;
-        //@ assert reservas.get(tamanhoAntesDaInsercao) == reserva;
-
-        Log.gravar("Reserva realizada para a area " + reserva.getArea());
-        salvarDados();
+        lista.add(reserva);
     }
 
     /*@ public normal_behavior
@@ -98,20 +119,78 @@ public class ReservaController implements IReserva{
     }
 
     /*@ also public behavior
-      @   requires area != null;
-      @   requires reservas != null;
-      @   requires (\forall int i; 0 <= i && i < reservas.size(); reservas.get(i) != null);
+      @   requires area != null && reservas != null && reservas.size() >= 0;
+      @   requires (\forall \bigint i; 0 <= i && i < reservas.values.length; reservas.values[i] != null);
       @   assignable \nothing;
-      @   ensures \result != null && \result.size() <= reservas.size();
-      @   ensures \result.isEmpty() == (\forall int i; 0 <= i && i < reservas.size();
-      @       !reservas.get(i).getArea().equals(area));
+      @   ensures \result != null && \result.values.length <= reservas.values.length;
+      @   ensures (\result.values.length == 0) == \old((\forall \bigint i;
+      @       0 <= i && i < reservas.values.length; reservas.values[i].area.chars != area.chars));
       @*/
     public List<String> listarDatasOcupadasPorArea(String area) {
-        return reservas.stream()
-                       .filter(r -> r.getArea().equals(area))
-                       .sorted(Comparator.comparing(Reserva::getDataReserva))
-                       .map(reserva -> reserva.getDataReserva().toString())
-                       .collect(Collectors.toList());
+        List<LocalDate> datas = coletarDatasDaArea(reservas, area);
+        Collections.sort(datas);
+        return formatarDatas(datas);
+    }
+
+    /*@ private behavior
+      @   requires lista.size() >= 0;
+      @   requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
+      @   assignable \nothing;
+      @   ensures \fresh(\result) && \result.getClass() == ArrayList.class;
+      @   ensures 0 <= \result.values.length && \result.values.length <= lista.values.length;
+      @   ensures (\forall \bigint i; 0 <= i && i < \result.values.length;
+      @       \result.values[i] instanceof LocalDate);
+      @   ensures (\result.values.length == 0) == (\forall \bigint i; 0 <= i && i < lista.values.length;
+      @       lista.values[i].area.chars != area.chars);
+      @*/
+    private static List<LocalDate> coletarDatasDaArea(List<Reserva> lista, String area) {
+        List<LocalDate> datas = new ArrayList<>();
+        final int total = lista.size();
+        //@ ghost int indiceDaArea = -1;
+        /*@ loop_invariant 0 <= i && i <= total;
+          @ loop_invariant total == lista.values.length;
+          @ loop_invariant (Object) datas != lista;
+          @ loop_invariant 0 <= datas.values.length && datas.values.length <= i;
+          @ loop_invariant (\forall \bigint j; 0 <= j && j < datas.values.length;
+          @     datas.values[j] instanceof LocalDate);
+          @ loop_invariant -1 <= indiceDaArea && indiceDaArea < i;
+          @ loop_invariant (datas.values.length == 0) == (indiceDaArea == -1);
+          @ loop_invariant indiceDaArea >= 0 ==> lista.values[indiceDaArea].area.chars == area.chars;
+          @ loop_invariant indiceDaArea == -1 ==> (\forall \bigint j; 0 <= j && j < i;
+          @     lista.values[j].area.chars != area.chars);
+          @ loop_writes i, datas.values, indiceDaArea;
+          @ decreases total - i;
+          @*/
+        for (int i = 0; i < total; i++) {
+            Reserva atual = lista.get(i);
+            //@ assert atual == lista.values[i];
+            if (atual.getArea().equals(area)) {
+                datas.add(atual.getDataReserva());
+                //@ set indiceDaArea = i;
+            }
+        }
+        return datas;
+    }
+
+    /*@ private behavior
+      @   requires datas.size() >= 0;
+      @   requires (\forall \bigint i; 0 <= i && i < datas.values.length; datas.values[i] != null);
+      @   assignable \nothing;
+      @   ensures \result != null && \result.values.length == datas.values.length;
+      @*/
+    private static List<String> formatarDatas(List<LocalDate> datas) {
+        List<String> formatadas = new ArrayList<>();
+        final int total = datas.size();
+        /*@ loop_invariant 0 <= i && i <= total;
+          @ loop_invariant total == datas.values.length;
+          @ loop_invariant formatadas.values.length == i;
+          @ loop_writes i, formatadas.values;
+          @ decreases total - i;
+          @*/
+        for (int i = 0; i < total; i++) {
+            formatadas.add(datas.get(i).toString());
+        }
+        return formatadas;
     }
 
     /*@ also public normal_behavior
