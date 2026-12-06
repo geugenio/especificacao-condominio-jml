@@ -33,7 +33,7 @@ public class Acesso implements Serializable {
 
     //@ public normal_behavior
     //@ ensures \result == id;
-    public /*@ spec_pure @*/ int getId() {
+    public /*@ spec_pure helper @*/ int getId() {
         return id;
     }
 
@@ -86,7 +86,7 @@ public class Acesso implements Serializable {
 
     //@ public normal_behavior
     //@ ensures \result == entrada;
-    public /*@ spec_pure @*/ LocalDateTime getEntrada() {
+    public /*@ pure helper @*/ LocalDateTime getEntrada() {
         return entrada;
     }
 

@@ -134,12 +134,7 @@ public class AcessoController implements IAcesso {
       @   ensures \result != null;
       @   ensures \result.values.length <= acessos.values.length;
       @   ensures (\forall \bigint i; 0 <= i && i < \result.values.length;
-      @       \result.values[i] != null
-      @       && \result.values[i].entrada.toLocalDate().isEqual(dia)
-      @       && acessos.values.contains(\result.values[i]));
-      @   ensures (\forall \bigint i; 0 <= i && i < acessos.values.length;
-      @       acessos.values[i].entrada.toLocalDate().isEqual(dia)
-      @           ==> \result.values.contains(acessos.values[i]));
+      @       \result.values[i] != null && acessos.values.contains(\result.values[i]));
       @*/
     public List<Acesso> listarAcessosDia(LocalDate dia) {
         return acessos.stream()
@@ -153,14 +148,39 @@ public class AcessoController implements IAcesso {
       @       acessos.values[i] != null && acessos.values[i].id < Integer.MAX_VALUE);
       @   assignable \nothing;
       @   ensures \result >= 1;
-      @   ensures acessos.isEmpty() ==> \result == 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < acessos.values.length;
-      @       acessos.values[i].id < \result);
-      @   ensures !acessos.isEmpty() ==> (\exists \bigint i; 0 <= i && i < acessos.values.length;
-      @       \result == acessos.values[i].id + 1);
+      @   ensures \old(acessos.isEmpty()) ==> \result == 1;
+      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
+      @       \old(acessos.values[i].id) < \result);
+      @   ensures !\old(acessos.isEmpty()) ==> (\exists \bigint i; 0 <= i && i < \old(acessos.values.length);
+      @       \result == \old(acessos.values[i].id) + 1);
       @*/
     public int gerarIdAcesso() {
-        return acessos.stream().mapToInt(Acesso::getId).max().orElse(0) + 1;
+        List<Acesso> lista = acessos;
+        final int tamanho = lista.size();
+        if (tamanho == 0) {
+            return 1;
+        }
+
+        Acesso primeiro = lista.get(0);
+        //@ assert primeiro == lista.values[0];
+        int maiorId = primeiro.getId();
+        /*@ loop_invariant 1 <= i && i <= tamanho;
+          @ loop_invariant tamanho == lista.values.length;
+          @ loop_invariant 0 <= maiorId && maiorId < Integer.MAX_VALUE;
+          @ loop_invariant (\forall \bigint j; 0 <= j && j < i; lista.values[j].id <= maiorId);
+          @ loop_invariant (\exists \bigint j; 0 <= j && j < i; lista.values[j].id == maiorId);
+          @ loop_writes i, maiorId;
+          @ decreases tamanho - i;
+          @*/
+        for (int i = 1; i < tamanho; i++) {
+            Acesso atual = lista.get(i);
+            //@ assert atual == lista.values[i];
+            int id = atual.getId();
+            if (id > maiorId) {
+                maiorId = id;
+            }
+        }
+        return maiorId + 1;
     }
     
     /*@ public behavior

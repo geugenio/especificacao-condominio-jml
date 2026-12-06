@@ -146,7 +146,9 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@   ensures \fresh(\result); // FIXME - not always true
     //@   ensures collector instanceof Collectors.SimpleListCollector
     //@       ==> \result instanceof java.util.List
-    //@           && ((java.util.List<?>) \result).values.length == \old(values.length);
+    //@           && ((java.util.List<?>) \result).values.length == \old(values.length)
+    //@           && (\forall \bigint i; 0 <= i && i < \old(values.length);
+    //@                 ((java.util.List<?>) \result).values[i] == \old(values[i]));
     <R, A> R collect(Collector<? super T, A, R> collector);
 
     java.util.Optional<T> min(java.util.Comparator<? super T> comparator);
