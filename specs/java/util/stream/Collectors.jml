@@ -1,0 +1,21 @@
+package java.util.stream;
+
+import java.util.List;
+import java.util.Set;
+
+public final class Collectors {
+    /*@ model public static interface SimpleListCollector<T, A> extends Collector<T, A, List<T>> {
+      @ }
+      @*/
+
+    //@ public normal_behavior
+    //@   ensures \result != null && \fresh(\result);
+    //@   ensures \result instanceof SimpleListCollector;
+    //@ pure helper
+    public static <T> Collector<T, ?, List<T>> toList();
+
+    //@ public normal_behavior
+    //@   ensures \result != null && \fresh(\result);
+    //@ pure helper
+    public static <T> Collector<T, ?, Set<T>> toSet();
+}

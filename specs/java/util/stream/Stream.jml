@@ -143,12 +143,9 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@   assignable collector.content;
     //@   ensures \result != null;
     //@   ensures \fresh(\result); // FIXME - not always true
-    // also public normal_behavior
-    //   requires collector != null;
-    //   requires collector == Collectors.toList();
-    //   assignable collector.content;
-    //   ensures \result instanceof java.util.List ==> ((java.util.List)\result).values == this.values;
-    //   ensures \result instanceof java.util.Set ==> ((java.util.Set)\result).values == this.values;
+    //@   ensures collector instanceof Collectors.SimpleListCollector
+    //@       ==> \result instanceof java.util.List
+    //@           && ((java.util.List<?>) \result).values.length == \old(values.length);
     <R, A> R collect(Collector<? super T, A, R> collector);
 
     java.util.Optional<T> min(java.util.Comparator<? super T> comparator);
