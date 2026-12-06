@@ -1,0 +1,14 @@
+package java.io;
+
+public class FileWriter extends OutputStreamWriter {
+    // Estado externo da escrita em arquivos para o ambiente padrão do projeto.
+    //-RAC@ public static model \datagroup estadoDosArquivos;
+
+    /*-RAC@ public behavior
+      @   requires arquivo == null || \typeof(arquivo) == \type(File);
+      @   assignable estadoDosArquivos;
+      @ also public behavior
+      @   requires arquivo != null && \typeof(arquivo) != \type(File);
+      @*/
+    public FileWriter(/*@ nullable @*/ File arquivo, boolean acrescentar) throws IOException;
+}
