@@ -27,18 +27,20 @@ public class ReservaController implements IReserva{
     }
     
 
-    /*@ also public behavior
-      @   requires reserva != null;
-      @   requires reservas != null;
+    /*@ also public exceptional_behavior
+      @   requires reserva != null && reservas != null;
       @   //-RAC@ requires (\forall \bigint i; 0 <= i && i < reservas.values.length; reservas.values[i] != null);
       @   //+RAC@ requires (\forall int i; 0 <= i && i < reservas.size(); reservas.get(i) != null);
-      @   old int tamanhoInicial = reservas.size();
-      @   old boolean haviaColisao = (\exists int i; 0 <= i && i < reservas.size();
-      @       reservas.get(i).getArea().equals(reserva.getArea())
-      @           && reservas.get(i).getDataReserva().equals(reserva.getDataReserva()));
-      @   ensures !haviaColisao;
-      @   signals (Exception e) haviaColisao ==>
-      @       e instanceof IllegalArgumentException && reservas != null && reservas.size() == tamanhoInicial;
+      @   //-RAC@ requires (\exists \bigint i; 0 <= i && i < reservas.values.length;
+      @   //-RAC@     reservas.values[i].area.chars == reserva.area.chars
+      @   //-RAC@         && reservas.values[i].dataReserva.year == reserva.dataReserva.year
+      @   //-RAC@         && reservas.values[i].dataReserva.month == reserva.dataReserva.month
+      @   //-RAC@         && reservas.values[i].dataReserva.day == reserva.dataReserva.day);
+      @   //+RAC@ requires (\exists int i; 0 <= i && i < reservas.size();
+      @   //+RAC@     reservas.get(i).getArea().equals(reserva.getArea())
+      @   //+RAC@         && reservas.get(i).getDataReserva().equals(reserva.getDataReserva()));
+      @   assignable \nothing;
+      @   signals_only IllegalArgumentException;
       @ also public exceptional_behavior
       @   requires reservas == null;
       @   assignable \nothing;
@@ -66,16 +68,27 @@ public class ReservaController implements IReserva{
       @   //-RAC@ requires (\forall \bigint i; 0 <= i && i < lista.values.length; lista.values[i] != null);
       @   //+RAC@ requires (\forall int i; 0 <= i && i < lista.size(); lista.get(i) != null);
       @   assignable \nothing;
-      @   ensures \result == (\exists int i; 0 <= i && i < lista.size();
-      @       lista.get(i).getArea().equals(reserva.getArea())
-      @           && lista.get(i).getDataReserva().equals(reserva.getDataReserva()));
+      @   //-RAC@ ensures \result == (\exists \bigint i; 0 <= i && i < lista.values.length;
+      @   //-RAC@     lista.values[i].area.chars == reserva.area.chars
+      @   //-RAC@         && lista.values[i].dataReserva.year == reserva.dataReserva.year
+      @   //-RAC@         && lista.values[i].dataReserva.month == reserva.dataReserva.month
+      @   //-RAC@         && lista.values[i].dataReserva.day == reserva.dataReserva.day);
+      @   //+RAC@ ensures \result == (\exists int i; 0 <= i && i < lista.size();
+      @   //+RAC@     lista.get(i).getArea().equals(reserva.getArea())
+      @   //+RAC@         && lista.get(i).getDataReserva().equals(reserva.getDataReserva()));
       @*/
     private static boolean existeColisao(List<Reserva> lista, Reserva reserva) {
         final int tamanho = lista.size();
         /*@ loop_invariant 0 <= i && (i <= tamanho || i == 0);
-          @ loop_invariant (\forall int j; 0 <= j && j < i && j < tamanho;
-          @     !lista.get(j).getArea().equals(reserva.getArea())
-          @         || !lista.get(j).getDataReserva().equals(reserva.getDataReserva()));
+          @ //-RAC@ loop_invariant tamanho == lista.values.length;
+          @ //-RAC@ loop_invariant (\forall \bigint j; 0 <= j && j < i && j < lista.values.length;
+          @ //-RAC@     lista.values[j].area.chars != reserva.area.chars
+          @ //-RAC@         || lista.values[j].dataReserva.year != reserva.dataReserva.year
+          @ //-RAC@         || lista.values[j].dataReserva.month != reserva.dataReserva.month
+          @ //-RAC@         || lista.values[j].dataReserva.day != reserva.dataReserva.day);
+          @ //+RAC@ loop_invariant (\forall int j; 0 <= j && j < i && j < tamanho;
+          @ //+RAC@     !lista.get(j).getArea().equals(reserva.getArea())
+          @ //+RAC@         || !lista.get(j).getDataReserva().equals(reserva.getDataReserva()));
           @ loop_writes i;
           @ decreases tamanho - i;
           @*/
@@ -83,9 +96,14 @@ public class ReservaController implements IReserva{
             Reserva atual = lista.get(i);
             if (atual.getArea().equals(reserva.getArea())
                     && atual.getDataReserva().equals(Objects.requireNonNull(reserva.getDataReserva()))) {
-                //@ assert (\exists int j; 0 <= j && j < tamanho; j == i
-                //@    && lista.get(j).getArea().equals(reserva.getArea())
-                //@    && lista.get(j).getDataReserva().equals(reserva.getDataReserva()));
+                //-RAC@ assert (\exists \bigint j; 0 <= j && j < lista.values.length; j == i
+                //-RAC@     && lista.values[j].area.chars == reserva.area.chars
+                //-RAC@     && lista.values[j].dataReserva.year == reserva.dataReserva.year
+                //-RAC@     && lista.values[j].dataReserva.month == reserva.dataReserva.month
+                //-RAC@     && lista.values[j].dataReserva.day == reserva.dataReserva.day);
+                //+RAC@ assert (\exists int j; 0 <= j && j < tamanho; j == i
+                //+RAC@     && lista.get(j).getArea().equals(reserva.getArea())
+                //+RAC@     && lista.get(j).getDataReserva().equals(reserva.getDataReserva()));
                 return true;
             }
         }
