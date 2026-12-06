@@ -22,7 +22,11 @@ public abstract class Ser {
     private static final File ARQUIVO_RESERVA = new File("obj/reserva.ser");
     private static final File ARQUIVO_ENTREGA = new File("obj/entrega.ser");
 
-    public static void salvarResidente(List<Residente> lista) throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarResidente(/*@ nullable @*/ List<Residente> lista) throws Exception{
         try {
             ARQUIVO_RESIDENTE.getParentFile().mkdirs();
 
@@ -35,22 +39,35 @@ public abstract class Ser {
         }
     }
 
-    public static List<Residente> lerResidentes() throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static /*@ nullable @*/ List<Residente> lerResidentes() throws Exception{
         try {
             if (ARQUIVO_RESIDENTE.exists() && ARQUIVO_RESIDENTE.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_RESIDENTE));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_RESIDENTE));
 
-                return (List<Residente>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Residente>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
     }
 
-    public static void salvarVisitante(List<Visitante> lista) throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarVisitante(/*@ nullable @*/ List<Visitante> lista) throws Exception{
         try {
             ARQUIVO_VISITANTE.getParentFile().mkdirs();
 
@@ -63,22 +80,35 @@ public abstract class Ser {
         }
     }
 
-    public static List<Visitante> lerVisitantes() throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static /*@ nullable @*/ List<Visitante> lerVisitantes() throws Exception{
         try {
             if (ARQUIVO_VISITANTE.exists() && ARQUIVO_VISITANTE.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_VISITANTE));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_VISITANTE));
 
-                return (List<Visitante>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Visitante>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
     }
-    
-    public static void salvarVeiculo(List<Veiculo> lista) throws Exception{
+
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarVeiculo(/*@ nullable @*/ List<Veiculo> lista) throws Exception{
         try {
             ARQUIVO_VEICULO.getParentFile().mkdirs();
 
@@ -91,22 +121,35 @@ public abstract class Ser {
         }
     }
 
-    public static List<Veiculo> lerVeiculos() throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static /*@ nullable @*/ List<Veiculo> lerVeiculos() throws Exception{
         try {
             if (ARQUIVO_VEICULO.exists() && ARQUIVO_VEICULO.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_VEICULO));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_VEICULO));
 
-                return (List<Veiculo>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Veiculo>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
     }
 
-    public static void salvarAcesso(List<Acesso> lista) throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarAcesso(/*@ nullable @*/ List<Acesso> lista) throws Exception{
         try {
             ARQUIVO_ACESSO.getParentFile().mkdirs();
 
@@ -119,22 +162,32 @@ public abstract class Ser {
         }
     }
 
-    public static List<Acesso> lerAcessos() throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static /*@ nullable @*/ List<Acesso> lerAcessos() throws Exception{
         try {
             if (ARQUIVO_ACESSO.exists() && ARQUIVO_ACESSO.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_ACESSO));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_ACESSO));
 
-                return (List<Acesso>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Acesso>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
     }
 
     /*@ public behavior
+      @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
     public static void salvarReserva(/*@ nullable @*/ List<Reserva> lista) throws Exception{
@@ -150,22 +203,35 @@ public abstract class Ser {
         }
     }
 
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
     public static /*@ nullable @*/ List<Reserva> lerReservas() throws Exception{
         try {
             if (ARQUIVO_RESERVA.exists() && ARQUIVO_RESERVA.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_RESERVA));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_RESERVA));
 
-                return (List<Reserva>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Reserva>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
     }
 
-    public static void salvarEntrega(List<Entrega> lista) throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static void salvarEntrega(/*@ nullable @*/ List<Entrega> lista) throws Exception{
         try {
             ARQUIVO_ENTREGA.getParentFile().mkdirs();
 
@@ -178,16 +244,25 @@ public abstract class Ser {
         }
     }
 
-    public static List<Entrega> lerEntregas() throws Exception{
+    /*@ public behavior
+      @   signals_only Exception;
+      @   signals (Exception e) e.getClass() == Exception.class;
+      @*/
+    public static /*@ nullable @*/ List<Entrega> lerEntregas() throws Exception{
         try {
             if (ARQUIVO_ENTREGA.exists() && ARQUIVO_ENTREGA.isFile()) {
-                ObjectInputStream ois =  new ObjectInputStream(new FileInputStream(ARQUIVO_ENTREGA));
+                ObjectInputStream ois = new ObjectInputStream(new FileInputStream(ARQUIVO_ENTREGA));
 
-                return (List<Entrega>) ois.readObject();
+                /*@ nullable @*/ Object obj = ois.readObject();
+                if (obj == null || obj instanceof List) {
+                    return (List<Entrega>) obj;
+                } else {
+                    throw new Exception("Arquivo inválido");
+                }
             }else{
-                throw new Exception("Arquivo inválido"); 
+                throw new Exception("Arquivo inválido");
             }
-            
+
         } catch (Exception e) {
             throw new Exception("Não foi possível ler o arquivo");
         }
