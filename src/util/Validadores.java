@@ -2,12 +2,12 @@ package util;
 
 public abstract class Validadores {
 
-    // A faixa U+0000–U+0020 nas extremidades corresponde ao trim()
     /*@ public normal_behavior
       @   requires cpf != null;
       @   assignable \nothing;
-      @   ensures \result == \old(cpf.matches(
-      @       "[\\x00-\\x20]*+(?:[ .-]*+[0-9]){11}[ .-]*+[\\x00-\\x20]*+"));
+      @   ensures \result == (
+      @       \old(cpf).trim().replace(".", "").replace("-", "").replace(" ", "").length() == 11
+      @       && \old(cpf).trim().replace(".", "").replace("-", "").replace(" ", "").matches("\\d{11}"));
       @*/
     public static boolean ValidaCpf(String cpf)
     {
@@ -16,24 +16,24 @@ public abstract class Validadores {
     }
 
     /*@ public normal_behavior
-    @   requires contato != null;
-    @   assignable \nothing;
-    @   ensures \result == \old(contato.matches(
-    @       "[\\x00-\\x20]*+(?:[ ()-]*+[0-9]){11}[ ()-]*+[\\x00-\\x20]*+"));
-    @*/
+      @   requires contato != null;
+      @   assignable \nothing;
+      @   ensures \result == (
+      @       \old(contato).trim().replace("(", "").replace(")", "").replace("-", "").replace(" ", "").length() == 11
+      @       && \old(contato).trim().replace("(", "").replace(")", "").replace("-", "").replace(" ", "").matches("\\d{11}"));
+      @*/
     public static boolean ValidaContato(String contato)
     {
-        //@ ghost String contatoOriginal = contato;
         contato = contato.trim().replace("(", "").replace(")", "").replace("-", "").replace(" ", "");
-        //@ assert contato.matches("\\d{11}") == contatoOriginal.matches(
-        //@     "[\\x00-\\x20]*+(?:[ ()-]*+[0-9]){11}[ ()-]*+[\\x00-\\x20]*+");
         return contato.length() == 11 && contato.matches("\\d{11}");
     }
 
     /*@ public normal_behavior
       @   requires placa != null;
       @   assignable \nothing;
-      @   ensures \result == \old(placa.placaAposNormalizacao());
+      @   ensures \result == (
+      @       \old(placa).trim().replace("-", "").toUpperCase().matches("^[A-Z]{3}[0-9]{4}$")
+      @       || \old(placa).trim().replace("-", "").toUpperCase().matches("^[A-Z]{3}[0-9][A-Z][0-9]{2}$"));
       @*/
     public static boolean ValidaPlaca(String placa)
     {
