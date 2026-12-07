@@ -2,16 +2,17 @@
 
 package java.util;
 
-import java.time.LocalDate;
-
 public class Collections {
-    // O contrato de sort() preserva o tamanho da lista e o tipo LocalDate dos elementos.
+    // O sort() mantém o tamanho da lista e só reorganiza elementos já presentes.
+    // O limite de escrita usa o contrato pure de Comparable.compareTo() do OpenJML.
     /*@ public behavior
       @   requires list != null && list.getClass() == ArrayList.class;
-      @   requires (\forall \bigint i; 0 <= i && i < list.values.length; list.values[i] instanceof LocalDate);
+      @   old \seq<T> elementos = list.values;
       @   assignable list.objectState;
-      @   ensures list.values.length == \old(list.values.length);
-      @   ensures (\forall \bigint i; 0 <= i && i < list.values.length; list.values[i] instanceof LocalDate);
+      @   ensures list.values.length == elementos.length;
+      @   ensures (\forall \bigint i; 0 <= i && i < list.values.length;
+      @       (\exists \bigint j; 0 <= j && j < elementos.length;
+      @           list.values[i] == elementos[j]));
       @*/
     public static <T extends Comparable<? super T>> void sort(List<T> list);
 }
