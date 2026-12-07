@@ -1,6 +1,9 @@
+// Versão reduzida em relação à especificação do OpenJML 21.0.29.
+
 package java.io;
 
 public class FileInputStream extends InputStream {
+    // A abertura do arquivo para leitura é representada no estado do sistema de arquivos.
     /*@ public behavior
       @   assignable FileWriter.estadoDosArquivos;
       @*/

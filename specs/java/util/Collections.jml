@@ -1,9 +1,11 @@
+// Versão reduzida em relação à especificação do OpenJML 21.0.29.
+
 package java.util;
 
 import java.time.LocalDate;
 
 public class Collections {
-    // Contrato da ordenação de datas usada no projeto.
+    // O contrato de sort() preserva o tamanho da lista e o tipo LocalDate dos elementos.
     /*@ public behavior
       @   requires list != null && list.getClass() == ArrayList.class;
       @   requires (\forall \bigint i; 0 <= i && i < list.values.length; list.values[i] instanceof LocalDate);

@@ -1,6 +1,9 @@
+// Versão reduzida em relação à especificação do OpenJML 21.0.29.
+
 package java.io;
 
 public class FileOutputStream extends OutputStream {
+    // A abertura do arquivo para escrita pode modificar o estado do sistema de arquivos.
     /*@ public behavior
       @   assignable FileWriter.estadoDosArquivos;
       @*/

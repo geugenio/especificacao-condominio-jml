@@ -18,6 +18,8 @@
 // along with JML; see the file COPYING.  If not, write to
 // the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 
+// Cópia da especificação distribuída com o OpenJML 21.0.29, adaptada para este projeto.
+
 package java.lang;
 import org.jmlspecs.annotation.*;
 
@@ -201,6 +203,8 @@ public class Object {
     //@ pure
     protected /*@ non_null */ Object clone() throws CloneNotSupportedException;
 
+    // Limita as exceções no contrato herdado de toString().
+    // O caso code descreve a implementação de Object em termos de modelString.
     /*@   public behavior
     @     signals_only RuntimeException;
     @ also public code normal_behavior

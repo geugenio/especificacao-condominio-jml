@@ -1,3 +1,5 @@
+// Cópia da especificação distribuída com o OpenJML 21.0.29, adaptada para este projeto.
+
 package java.util.stream;
 import java.util.function.*;
 //@ non_null_by_default
@@ -31,6 +33,7 @@ public interface IntStream extends BaseStream<Integer,IntStream> {
       public abstract <R> R collect(java.util.function.Supplier<R> supplier, java.util.function.ObjIntConsumer<R> consumer, java.util.function.BiConsumer<R, R> consumer2);
       public abstract int sum();
       public abstract java.util.OptionalInt min();
+      // Liga o OptionalInt devolvido por max() ao maior elemento do fluxo.
       /*@ public behavior
         @   old \seq<Integer> elementos = values;
         @   ensures \result != null;

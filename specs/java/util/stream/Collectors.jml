@@ -1,3 +1,6 @@
+// Versão reduzida em relação à especificação do OpenJML 21.0.29.
+// Os contratos locais de toList() e toSet() adaptam as especificações já fornecidas.
+
 package java.util.stream;
 
 import java.util.List;
@@ -8,12 +11,14 @@ public final class Collectors {
       @ }
       @*/
 
+    // Identifica o coletor devolvido por toList() no contrato de Stream.collect().
     //@ public normal_behavior
     //@   ensures \result != null && \fresh(\result);
     //@   ensures \result instanceof SimpleListCollector;
     //@ pure helper
     public static <T> Collector<T, ?, List<T>> toList();
 
+    // Reúne as garantias de retorno não nulo e recém-alocado em toSet().
     //@ public normal_behavior
     //@   ensures \result != null && \fresh(\result);
     //@ pure helper

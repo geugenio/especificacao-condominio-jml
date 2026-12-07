@@ -1,3 +1,5 @@
+// Cópia da especificação distribuída com o OpenJML 21.0.29, adaptada para este projeto.
+
 package java.util.stream;
 import java.util.function.*;
 
@@ -27,6 +29,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@ pure
     //@ model Stream<T> assume(java.util.function.Predicate<? super T> pred);
 
+    // A pós-condição acrescentada em filter() limita o tamanho do fluxo resultante.
     //@ public normal_behavior
     //@// Does not specify preserving order
     //@   requires pred != null;
@@ -95,6 +98,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     DoubleStream flatMapToDouble(Function<? super T, ? extends DoubleStream> func);
     Stream<T> distinct();
     Stream<T> sorted();
+    // A ordenação com Comparator mantém a quantidade de elementos.
     /*@ public behavior
       @   requires comparator != null;
       @   ensures \result != null;
@@ -139,6 +143,7 @@ public interface Stream<T> extends BaseStream<T, Stream<T>> {
     //@ pure
     <R> R collect(Supplier<R> supplier, BiConsumer<R, ? super T> consumer, BiConsumer<R, R> consumer2);
 
+    // Para Collectors.toList(), mantém os elementos do fluxo na mesma ordem na lista.
     //@ public normal_behavior
     //@   requires collector != null;
     //@   assignable collector.content;

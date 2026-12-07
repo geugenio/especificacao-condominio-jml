@@ -1,3 +1,6 @@
+// Especificação criada para este projeto.
+// A distribuição do OpenJML 21.0.29 não inclui um arquivo .jml para esta classe.
+
 package java.time;
 
 public final class LocalDateTime implements java.time.temporal.Temporal, java.time.temporal.TemporalAdjuster, java.time.chrono.ChronoLocalDateTime<LocalDate>, java.io.Serializable {

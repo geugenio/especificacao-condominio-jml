@@ -1,13 +1,17 @@
 // FIXME
+// Cópia da especificação distribuída com o OpenJML 21.0.29, adaptada para este projeto.
+
 package java.io;
 
 public class PrintWriter extends Writer{
 
     //@ model public non_null String outputText; in outputBytes;
 
+    // Expõe o Writer interno aos contratos JML de escrita e fechamento.
     protected /*@ spec_public nullable @*/ Writer out;
     //@ in objectState;
 
+    // Liga o Writer recebido pelo construtor ao campo usado nas operações seguintes.
     /*@ public normal_behavior
       @   requires w != null;
       @   assignable \nothing;
@@ -19,6 +23,7 @@ public class PrintWriter extends Writer{
     public PrintWriter(OutputStream o,boolean b);
     public void flush();
 
+    // Modela os efeitos de close() quando o Writer interno é um FileWriter.
     /*@ also public code behavior
       @   requires \typeof(this) == \type(PrintWriter)
       @       && out != null && \typeof(out) == \type(FileWriter);
@@ -50,6 +55,7 @@ public class PrintWriter extends Writer{
     public void println(double d);
     public void println(char[] ca);
 
+    // Delimita os efeitos de println(String) e preserva a referência ao Writer interno.
     /*@ public code behavior
       @   requires \typeof(this) == \type(PrintWriter) && out != null && \typeof(out) == \type(FileWriter);
       @   assignable objectState, out.objectState, FileWriter.estadoDosArquivos;

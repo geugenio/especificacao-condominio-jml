@@ -1,3 +1,6 @@
+// Especificação criada para este projeto.
+// A distribuição do OpenJML 21.0.29 não inclui um arquivo .jml para esta classe.
+
 package java.io;
 
 public class ObjectOutputStream extends OutputStream implements ObjectOutput, ObjectStreamConstants {

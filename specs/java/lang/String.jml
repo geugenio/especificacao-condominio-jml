@@ -18,6 +18,8 @@
 // along with JML; see the file COPYING.  If not, write to
 // the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
 
+// Cópia da especificação distribuída com o OpenJML 21.0.29, adaptada para este projeto.
+
 package java.lang;
 
 import java.io.UnsupportedEncodingException;
@@ -41,7 +43,7 @@ import java.nio.charset.Charset;
 public final class String
     implements java.io.Serializable, Comparable<String>, CharSequence
 {
-    // Cada método modelo verifica o formato após as etapas indicadas, com o locale padrão.
+    // Os métodos modelo ligam cada etapa da normalização ao formato da placa.
     /*@ public normal_behavior
       @   reads objectState, Locale.defaultLocale;
       @ public model spec_pure helper boolean placaAposNormalizacao();
@@ -846,7 +848,7 @@ public final class String
     public /*@ pure @*/ /*@ non_null @*/ String replace(char oldChar,
                                                         char newChar);
 
-    // FIXME
+    // Relaciona a remoção de separadores aos padrões usados nas validações.
     /*@  public normal_behavior
       @    ensures \result != null;
       @    ensures oldString == "-" && newString == ""
@@ -874,7 +876,7 @@ public final class String
       @     assignable \nothing;
       @     ensures \result <==> Pattern.matches(regex, this);
       @*/
-    // Os casos específicos se aplicam aos literais de regex usados no projeto.
+    // Especifica matches() para as expressões regulares de CPF, contato e placa.
     /*@ public normal_behavior
       @   requires regex == "\\d{11}";
       @   ensures \result ==> length() == 11;
@@ -974,10 +976,12 @@ public final class String
     public /*@ pure @*/ /*@ non_null @*/
         String toUpperCase(/*@ non_null @*/ Locale locale);
 
+    // Liga a conversão para maiúsculas à verificação do formato da placa.
     //@ public normal_behavior
     //@ ensures placaAposMaiusculas() == \result.matches("[A-Z]{3}(?:[0-9]{4}|[0-9][A-Z][0-9]{2})");
     public /*@ pure @*/ /*@ non_null @*/ String toUpperCase();
 
+    // Relaciona trim() à normalização dos validadores e admite resultado vazio.
     /*@  public normal_behavior
       @   ensures placaAposNormalizacao() == \result.placaAposRemoverHifensEMaiusculas();
       @   // trim() retira os caracteres de U+0000 a U+0020 nas extremidades.
