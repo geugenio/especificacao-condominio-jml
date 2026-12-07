@@ -1,11 +1,6 @@
 package java.time;
 
-import java.io.Serializable;
-import java.time.chrono.ChronoLocalDateTime;
-import java.time.temporal.Temporal;
-import java.time.temporal.TemporalAdjuster;
-
-public final class LocalDateTime implements Temporal, TemporalAdjuster, ChronoLocalDateTime<LocalDate>, Serializable {
+public final class LocalDateTime implements java.time.temporal.Temporal, java.time.temporal.TemporalAdjuster, java.time.chrono.ChronoLocalDateTime<LocalDate>, java.io.Serializable {
     //@ also public normal_behavior
     //@   ensures \result != null;
     public /*@ spec_pure @*/ LocalDate toLocalDate();

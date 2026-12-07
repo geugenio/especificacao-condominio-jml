@@ -1,0 +1,8 @@
+package java.io;
+
+public class FileOutputStream extends OutputStream {
+    /*@ public behavior
+      @   assignable FileWriter.estadoDosArquivos;
+      @*/
+    public FileOutputStream(/*@ nullable @*/ File file) throws FileNotFoundException;
+}
