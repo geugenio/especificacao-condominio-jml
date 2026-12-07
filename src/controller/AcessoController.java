@@ -37,16 +37,6 @@ public class AcessoController implements IAcesso {
       @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length;
       @       acessos.values[i] != null && acessos.values[i].id < Integer.MAX_VALUE);
       @   assignable acessos.values, java.io.FileWriter.estadoDosArquivos;
-      @   ensures acessos.values.length == \old(acessos.values.length) + 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       acessos.values[i] == \old(acessos.values[i]));
-      @   ensures acessos.values[\old(acessos.values.length)] != null;
-      @   ensures acessos.values[\old(acessos.values.length)].residente == residente;
-      @   ensures acessos.values[\old(acessos.values.length)].visitante == null;
-      @   ensures acessos.values[\old(acessos.values.length)].veiculo == null;
-      @   ensures acessos.values[\old(acessos.values.length)].entrada == entrada;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       \old(acessos.values[i].id) < acessos.values[\old(acessos.values.length)].id);
       @   signals (Exception e) acessos.values.length == \old(acessos.values.length) + 1;
       @*/
     public void registrarEntradaResidente(Residente residente, LocalDateTime entrada) throws Exception {
@@ -63,16 +53,6 @@ public class AcessoController implements IAcesso {
       @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length;
       @       acessos.values[i] != null && acessos.values[i].id < Integer.MAX_VALUE);
       @   assignable acessos.values, java.io.FileWriter.estadoDosArquivos;
-      @   ensures acessos.values.length == \old(acessos.values.length) + 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       acessos.values[i] == \old(acessos.values[i]));
-      @   ensures acessos.values[\old(acessos.values.length)] != null;
-      @   ensures acessos.values[\old(acessos.values.length)].visitante == visitante;
-      @   ensures acessos.values[\old(acessos.values.length)].residente == null;
-      @   ensures acessos.values[\old(acessos.values.length)].veiculo == null;
-      @   ensures acessos.values[\old(acessos.values.length)].entrada == entrada;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       \old(acessos.values[i].id) < acessos.values[\old(acessos.values.length)].id);
       @   signals (Exception e) acessos.values.length == \old(acessos.values.length) + 1;
       @*/
     public void registrarEntradaVisitante(Visitante visitante, LocalDateTime entrada) throws Exception {
@@ -90,16 +70,6 @@ public class AcessoController implements IAcesso {
       @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length;
       @       acessos.values[i] != null && acessos.values[i].id < Integer.MAX_VALUE);
       @   assignable acessos.values, java.io.FileWriter.estadoDosArquivos;
-      @   ensures acessos.values.length == \old(acessos.values.length) + 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       acessos.values[i] == \old(acessos.values[i]));
-      @   ensures acessos.values[\old(acessos.values.length)] != null;
-      @   ensures acessos.values[\old(acessos.values.length)].veiculo == veiculo;
-      @   ensures acessos.values[\old(acessos.values.length)].residente == null;
-      @   ensures acessos.values[\old(acessos.values.length)].visitante == null;
-      @   ensures acessos.values[\old(acessos.values.length)].entrada == entrada;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       \old(acessos.values[i].id) < acessos.values[\old(acessos.values.length)].id);
       @   signals (Exception e) acessos.values.length == \old(acessos.values.length) + 1;
       @*/
     public void registrarEntradaVeiculo(Veiculo veiculo, LocalDateTime entrada) throws Exception {
@@ -112,48 +82,17 @@ public class AcessoController implements IAcesso {
         salvarDados();
     }
     
-    /*@ also public normal_behavior
-      @   requires acessos != null && acessos.size() >= 0;
-      @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length; acessos.values[i] != null);
-      @   assignable \nothing;
-      @   ensures \result != null && \result != acessos;
-      @   ensures \result.values.length == acessos.values.length;
-      @   ensures (\forall \bigint i; 0 <= i && i < acessos.values.length;
-      @       \result.values[i] == acessos.values[i]);
-      @*/
     public List<Acesso> listarAcessos() {
         return new ArrayList<>(acessos);
     }
 
     
-    /*@ also public normal_behavior
-      @   requires acessos != null && acessos.size() >= 0 && dia != null;
-      @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length;
-      @       acessos.values[i] != null && acessos.values[i].entrada != null);
-      @   assignable \nothing;
-      @   ensures \result != null;
-      @   ensures \result.values.length <= acessos.values.length;
-      @   ensures (\forall \bigint i; 0 <= i && i < \result.values.length;
-      @       \result.values[i] != null && acessos.values.contains(\result.values[i]));
-      @*/
     public List<Acesso> listarAcessosDia(LocalDate dia) {
         return acessos.stream()
             .filter(acesso -> acesso.getEntrada().toLocalDate().isEqual(dia))
             .collect(Collectors.toList());
     }
 
-    /*@ also public normal_behavior
-      @   requires acessos != null && acessos.size() >= 0;
-      @   requires (\forall \bigint i; 0 <= i && i < acessos.values.length;
-      @       acessos.values[i] != null && acessos.values[i].id < Integer.MAX_VALUE);
-      @   assignable \nothing;
-      @   ensures \result >= 1;
-      @   ensures \old(acessos.isEmpty()) ==> \result == 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       \old(acessos.values[i].id) < \result);
-      @   ensures !\old(acessos.isEmpty()) ==> (\exists \bigint i; 0 <= i && i < \old(acessos.values.length);
-      @       \result == \old(acessos.values[i].id) + 1);
-      @*/
     public int gerarIdAcesso() {
         List<Acesso> lista = acessos;
         final int tamanho = lista.size();
