@@ -4,9 +4,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Reserva implements Serializable{
-    // Mantém a compatibilidade com as reservas já gravadas.
-    private static final long serialVersionUID = -893212125901304724L;
-
     private /*@ spec_public @*/ int id;
     private /*@ spec_public @*/ Residente residente;
     private /*@ spec_public @*/ String area;

@@ -31,6 +31,7 @@ public class Residente extends Pessoa {
         this.veiculos = veiculos;
     }
 
+    //@ public normal_behavior
     //@ ensures \result == cpf;
     public /*@ spec_pure nullable @*/ String getCpf() {
         return cpf;
@@ -40,6 +41,7 @@ public class Residente extends Pessoa {
     public void setCpf(/*@ nullable @*/ String cpf) {
         this.cpf = cpf;
     }
+    //@ public normal_behavior
     //@ ensures \result == bloco;
     public /*@ pure @*/ int getBloco() {
         return bloco;
@@ -50,6 +52,7 @@ public class Residente extends Pessoa {
     public void setBloco(int bloco) {
         this.bloco = bloco;
     }
+    //@ public normal_behavior
     //@ ensures \result == apartamento;
     public /*@ pure @*/ int getApartamento() {
         return apartamento;
