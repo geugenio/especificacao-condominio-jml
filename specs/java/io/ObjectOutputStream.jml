@@ -1,0 +1,18 @@
+package java.io;
+
+public class ObjectOutputStream extends OutputStream implements ObjectOutput, ObjectStreamConstants {
+    /*@ public behavior
+      @   assignable FileWriter.estadoDosArquivos;
+      @*/
+    public ObjectOutputStream(/*@ nullable @*/ OutputStream out) throws IOException;
+
+    /*@ also public behavior
+      @   assignable objectState, FileWriter.estadoDosArquivos;
+      @*/
+    public final void writeObject(/*@ nullable @*/ Object obj) throws IOException;
+
+    /*@ also public behavior
+      @   assignable objectState, FileWriter.estadoDosArquivos;
+      @*/
+    public void close() throws IOException;
+}

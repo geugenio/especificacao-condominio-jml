@@ -22,7 +22,15 @@ public abstract class Ser {
     private static final File ARQUIVO_RESERVA = new File("obj/reserva.ser");
     private static final File ARQUIVO_ENTREGA = new File("obj/entrega.ser");
 
+    //@ private static invariant ARQUIVO_RESIDENTE != null && \typeof(ARQUIVO_RESIDENTE) == \type(File);
+    //@ private static invariant ARQUIVO_VISITANTE != null && \typeof(ARQUIVO_VISITANTE) == \type(File);
+    //@ private static invariant ARQUIVO_VEICULO != null && \typeof(ARQUIVO_VEICULO) == \type(File);
+    //@ private static invariant ARQUIVO_ACESSO != null && \typeof(ARQUIVO_ACESSO) == \type(File);
+    //@ private static invariant ARQUIVO_RESERVA != null && \typeof(ARQUIVO_RESERVA) == \type(File);
+    //@ private static invariant ARQUIVO_ENTREGA != null && \typeof(ARQUIVO_ENTREGA) == \type(File);
+
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -40,6 +48,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -64,6 +73,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -81,6 +91,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -105,6 +116,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -122,6 +134,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -189,6 +202,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -206,6 +220,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -230,6 +245,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
@@ -247,6 +263,7 @@ public abstract class Ser {
     }
 
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals_only Exception;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/

@@ -1,0 +1,13 @@
+package java.io;
+
+public class ObjectInputStream extends InputStream implements ObjectInput, ObjectStreamConstants {
+    /*@ public behavior
+      @   assignable FileWriter.estadoDosArquivos;
+      @*/
+    public ObjectInputStream(/*@ nullable @*/ InputStream in) throws IOException;
+
+    /*@ also public behavior
+      @   assignable objectState, FileWriter.estadoDosArquivos;
+      @*/
+    public final /*@ nullable @*/ Object readObject() throws IOException, ClassNotFoundException;
+}
