@@ -2,6 +2,7 @@ package controller;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -28,44 +29,92 @@ public class ReservaController implements IReserva{
     
 
     public void adicionarReserva(Reserva reserva) throws Exception {
-        boolean disponivel = reservas.stream()
-                                     .noneMatch(r -> r.getArea().equals(reserva.getArea()) && r.getDataReserva().isEqual(reserva.getDataReserva()));
-
-        if (disponivel) {
-            reservas.add(reserva);
-            //@ assert reservas.values.length == \old(reservas.values.length) + 1;
-            //@ assert reservas.values.contains(reserva);
-        } else {
+        if (!pesquisarDisponibilidadePorData(reserva.getDataReserva(), reserva.getArea())) {
             throw new IllegalArgumentException("A área já está reservada para esta data.");
         }
 
+        reservas.add(reserva);
         Log.gravar("Reserva realizada para a area " + reserva.getArea());
         salvarDados();
     }
 
     public List<String> listarDatasOcupadasPorArea(String area) {
-        return reservas.stream()
-                       .filter(r -> r.getArea().equals(area))
-                       .sorted(Comparator.comparing(Reserva::getDataReserva))
-                       .map(reserva -> reserva.getDataReserva().toString())
-                       .collect(Collectors.toList());
+        List<LocalDate> datas = new ArrayList<>();
+        final int tamanho = reservas.size();
+        /*@ loop_invariant 0 <= i && i <= tamanho;
+          @ loop_invariant tamanho == reservas.values.length;
+          @ loop_invariant datas.values.length <= i;
+          @ loop_invariant (\forall \bigint j; 0 <= j && j < datas.values.length;
+          @     datas.values[j] instanceof LocalDate);
+          @ loop_invariant (datas.values.length == 0) <==> (\forall \bigint j;
+          @     0 <= j && j < i; reservas.values[j].area.chars != area.chars);
+          @ loop_writes i, datas.values;
+          @ decreases tamanho - i;
+          @*/
+        for (int i = 0; i < tamanho; i++) {
+            Reserva atual = reservas.get(i);
+            //@ assert atual == reservas.values[i];
+            if (atual.getArea().equals(area)) {
+                datas.add(atual.getDataReserva());
+            }
+        }
+
+        Collections.sort(datas);
+        List<String> formatadas = new ArrayList<>();
+        final int total = datas.size();
+        /*@ loop_invariant 0 <= i && i <= total;
+          @ loop_invariant total == datas.values.length;
+          @ loop_invariant formatadas.values.length == i;
+          @ loop_writes i, formatadas.values;
+          @ decreases total - i;
+          @*/
+        for (int i = 0; i < total; i++) {
+            formatadas.add(datas.get(i).toString());
+        }
+        return formatadas;
     }
 
     public boolean pesquisarDisponibilidadePorData(LocalDate data, String area) {
-        return reservas.stream()
-                       .noneMatch(reserva -> reserva.getArea().equals(area) && reserva.getDataReserva().isEqual(data));
+        final int tamanho = reservas.size();
+        /*@ loop_invariant 0 <= i && i <= tamanho;
+          @ loop_invariant tamanho == reservas.values.length;
+          @ loop_invariant (\forall \bigint j; 0 <= j && j < i;
+          @     !(reservas.values[j].area.equals(area)
+          @       && reservas.values[j].dataReserva.isEqual(data)));
+          @ loop_writes i;
+          @ decreases tamanho - i;
+          @*/
+        for (int i = 0; i < tamanho; i++) {
+            Reserva atual = reservas.get(i);
+            //@ assert atual == reservas.values[i];
+            if (atual.getArea().equals(area) && atual.getDataReserva().isEqual(data)) {
+                return false;
+            }
+        }
+        return true;
     }
 
 
-    // A prova da remoção depende de ligar o contrato de removeIf à condição da lambda.
-    //@ skipesc
     public void cancelarReserva(int id) throws Exception {
-        reservas.removeIf(reserva -> reserva.getId() == id);
-        // Verifica a lista recebida pelo removeIf antes do log e da gravação.
-        //@ assert \old(reservas).size() <= \old(reservas.size());
-        /*@ assert (\forall int i; 0 <= i && i < \old(reservas).size();
-          @     \old(reservas).get(i) != null && \old(reservas).get(i).getId() != id);
+        List<Reserva> lista = reservas;
+        /*@ loop_invariant 0 <= i && i <= lista.values.length;
+          @ loop_invariant lista.values.length <= \old(reservas.values.length);
+          @ loop_invariant (\forall \bigint j; 0 <= j && j < lista.values.length;
+          @     lista.values[j] != null && lista.values[j].residente != null
+          @         && lista.values[j].area != null && lista.values[j].dataReserva != null);
+          @ loop_invariant (\forall \bigint j; i <= j && j < lista.values.length;
+          @     lista.values[j].id != id);
+          @ loop_writes i, lista.objectState;
+          @ decreases i;
           @*/
+        for (int i = lista.size(); i > 0; i--) {
+            int indice = i - 1;
+            Reserva reserva = lista.get(indice);
+            //@ assert reserva == lista.values[indice];
+            if (reserva.getId() == id) {
+                lista.remove(indice);
+            }
+        }
 
         Log.gravar("Reserva cancelada");
         salvarDados();
@@ -165,6 +214,7 @@ public class ReservaController implements IReserva{
 
     
     /*@ public behavior
+      @   assignable java.io.FileWriter.estadoDosArquivos;
       @   signals (Exception e) e.getClass() == Exception.class;
       @*/
     public void salvarDados() throws Exception {
