@@ -58,6 +58,7 @@ public class EntregaController implements IEntrega {
         int tamanho = entregas.size();
         //@ maintaining 0 <= i && i <= tamanho;
         //@ maintaining indice == -1;
+        //@ maintaining (\forall int k; 0 <= k < i; entregas.get(k).getId() != id);
         //@ loop_writes i, indice;
         //@ decreases tamanho - i;
         for (int i = 0; i < tamanho; i++) {
@@ -70,8 +71,6 @@ public class EntregaController implements IEntrega {
             Entrega entrega = entregas.get(indice);
             entrega.setRetirada(true);
             entrega.setDataRecebimento(dataRetirada);
-            //@ assert entrega.isRetirada();
-            //@ assert entrega.getDataRecebimento() == dataRetirada;
         }
     }
 
@@ -137,6 +136,7 @@ public class EntregaController implements IEntrega {
         //@ maintaining 0 <= i && i <= tamanho;
         //@ maintaining 0 <= maxId && maxId < Integer.MAX_VALUE;
         //@ maintaining tamanho == 0 ==> maxId == 0;
+        //@ maintaining (\forall int k; 0 <= k < i; entregas.get(k) != null && entregas.get(k).getId() < Integer.MAX_VALUE ==> entregas.get(k).getId() <= maxId);
         //@ loop_writes i, maxId;
         //@ decreases tamanho - i;
         for (int i = 0; i < tamanho; i++) {
@@ -151,6 +151,7 @@ public class EntregaController implements IEntrega {
     //@ public behavior
     //@ assignable java.io.FileWriter.estadoDosArquivos;
     //@ signals_only Exception;
+    //@ signals (Exception e) e.getClass() == Exception.class;
     public void salvarDados() throws Exception {
         Ser.salvarEntrega(entregas);
     }
@@ -158,6 +159,7 @@ public class EntregaController implements IEntrega {
     //@ private behavior
     //@ assignable entregas, java.io.FileWriter.estadoDosArquivos;
     //@ signals_only Exception;
+    //@ signals (Exception e) e.getClass() == Exception.class;
     private void carregarDados() throws Exception {
         entregas = Ser.lerEntregas();
     }

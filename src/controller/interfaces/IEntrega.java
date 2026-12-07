@@ -69,6 +69,7 @@ public interface IEntrega {
     //@ assignable \nothing;
     //@ ensures \result >= 1;
     //@ ensures listaDeEntregas.isEmpty() ==> \result == 1;
+    //@ ensures (\forall int k; 0 <= k < listaDeEntregas.size(); listaDeEntregas.get(k) != null && listaDeEntregas.get(k).getId() < Integer.MAX_VALUE ==> \result > listaDeEntregas.get(k).getId());
     public abstract int gerarIdEntrega();
 
 }
