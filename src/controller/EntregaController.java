@@ -16,7 +16,7 @@ public class EntregaController implements IEntrega {
     //@ public represents listaDeEntregas = entregas;
 
     //@ public normal_behavior
-    //@ assignable \everything;
+    //@ assignable java.io.FileWriter.estadoDosArquivos, System.err.outputText;
     public EntregaController(List<Entrega> entregas) {
         this.entregas = entregas;
         try {
@@ -81,6 +81,7 @@ public class EntregaController implements IEntrega {
         //@ maintaining 0 <= i && i <= tamanho;
         //@ maintaining resultado != this.entregas;
         //@ maintaining 0 <= resultado.size() && resultado.size() <= i;
+        //@ maintaining (\forall int k; 0 <= k < resultado.size(); resultado.get(k) != null && !resultado.get(k).isRetirada());
         //@ loop_writes i, resultado.*;
         //@ decreases tamanho - i;
         for (int i = 0; i < tamanho; i++) {
@@ -99,6 +100,7 @@ public class EntregaController implements IEntrega {
         //@ maintaining 0 <= i && i <= tamanho;
         //@ maintaining resultado != this.entregas;
         //@ maintaining 0 <= resultado.size() && resultado.size() <= i;
+        //@ maintaining (\forall int k; 0 <= k < resultado.size(); resultado.get(k) != null && !resultado.get(k).isRetirada() && resultado.get(k).getResidente().getCpf() != null && resultado.get(k).getResidente().getCpf().equals(cpf));
         //@ loop_writes i, resultado.*;
         //@ decreases tamanho - i;
         for (int i = 0; i < tamanho; i++) {
@@ -118,6 +120,7 @@ public class EntregaController implements IEntrega {
         //@ maintaining 0 <= i && i <= tamanho;
         //@ maintaining resultado != this.entregas;
         //@ maintaining 0 <= resultado.size() && resultado.size() <= i;
+        //@ maintaining (\forall int k; 0 <= k < resultado.size(); resultado.get(k) != null && resultado.get(k).isRetirada());
         //@ loop_writes i, resultado.*;
         //@ decreases tamanho - i;
         for (int i = 0; i < tamanho; i++) {
