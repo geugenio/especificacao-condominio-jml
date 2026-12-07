@@ -14,7 +14,7 @@ public class VeiculoController implements IVeiculo{
     //@ public represents listaDeVeiculos = veiculos;
 
     //@ public normal_behavior
-    //@ assignable \everything;
+    //@ assignable java.io.FileWriter.estadoDosArquivos, System.err.outputText;
     public VeiculoController(List<Veiculo> veiculos) {
         this.veiculos = veiculos;
 
