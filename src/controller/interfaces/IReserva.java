@@ -92,6 +92,11 @@ public interface IReserva {
     //@ requires listaDeReservas != null;
     //@ requires (\forall \bigint i; 0 <= i && i < listaDeReservas.values.length;
     //@     listaDeReservas.values[i] != null && listaDeReservas.values[i].id < Integer.MAX_VALUE);
+    //@ ensures \old(listaDeReservas.isEmpty()) ==> \result == 1;
+    //@ ensures (\forall \bigint i; 0 <= i && i < \old(listaDeReservas.values.length);
+    //@     \old(listaDeReservas.values[i].id) < \result);
+    //@ ensures \old(listaDeReservas.size()) > 0 ==> (\exists \bigint i; 0 <= i && i < \old(listaDeReservas.values.length);
+    //@     \result == \old(listaDeReservas.values[i].id) + 1);
     public abstract int gerarIdReserva();
 
 }

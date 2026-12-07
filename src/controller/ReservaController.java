@@ -177,11 +177,6 @@ public class ReservaController implements IReserva{
       @   requires (\forall \bigint i; 0 <= i && i < reservas.values.length;
       @       reservas.values[i] != null && reservas.values[i].id < Integer.MAX_VALUE);
       @   assignable \nothing;
-      @   ensures \old(reservas.isEmpty()) ==> \result == 1;
-      @   ensures (\forall \bigint i; 0 <= i && i < \old(reservas.values.length);
-      @       \old(reservas.values[i].id) < \result);
-      @   ensures \old(reservas.size()) > 0 ==> (\exists \bigint i; 0 <= i && i < \old(reservas.values.length);
-      @       \result == \old(reservas.values[i].id) + 1);
       @*/
     public int gerarIdReserva() {
         List<Reserva> lista = reservas;
