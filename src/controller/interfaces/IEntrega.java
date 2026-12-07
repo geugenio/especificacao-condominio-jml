@@ -12,8 +12,7 @@ public interface IEntrega {
     //@ requires listaDeEntregas != null;
     //@ requires listaDeEntregas.size() >= 0;
     //@ requires listaDeEntregas.size() < Integer.MAX_VALUE;
-    //@ assignable \everything;
-    //@ ensures listaDeEntregas != null;
+    //@ assignable listaDeEntregas.objectState, java.io.FileWriter.estadoDosArquivos;
     //@ ensures listaDeEntregas.size() == \old(listaDeEntregas.size()) + 1;
     //@ ensures listaDeEntregas.get(\old(listaDeEntregas.size())) == entrega;
     //@ signals_only Exception;
@@ -43,15 +42,17 @@ public interface IEntrega {
     //@ assignable \nothing;
     //@ ensures \fresh(\result);
     //@ ensures \result.size() <= listaDeEntregas.size();
+    //@ ensures (\forall int k; 0 <= k < \result.size(); \result.get(k) != null && !\result.get(k).isRetirada());
     public abstract List<Entrega> listarTodasEntregasNaoRetiradas();
 
-    //@ public behavior
+    //@ public normal_behavior
     //@ requires listaDeEntregas != null;
     //@ requires listaDeEntregas.size() >= 0;
     //@ requires (\forall int i; 0 <= i < listaDeEntregas.size(); listaDeEntregas.get(i) != null);
     //@ assignable \nothing;
     //@ ensures \fresh(\result);
     //@ ensures \result.size() <= listaDeEntregas.size();
+    //@ ensures (\forall int k; 0 <= k < \result.size(); \result.get(k) != null && !\result.get(k).isRetirada() && \result.get(k).getResidente().getCpf() != null && \result.get(k).getResidente().getCpf().equals(cpf));
     public abstract List<Entrega> listarEntregasNaoRetiradasPorResidente(String cpf);
 
     //@ public normal_behavior
@@ -61,6 +62,7 @@ public interface IEntrega {
     //@ assignable \nothing;
     //@ ensures \fresh(\result);
     //@ ensures \result.size() <= listaDeEntregas.size();
+    //@ ensures (\forall int k; 0 <= k < \result.size(); \result.get(k) != null && \result.get(k).isRetirada());
     public abstract List<Entrega> listarEntregasRealizadas();
 
     //@ public normal_behavior

@@ -11,8 +11,7 @@ public interface IVeiculo {
     //@ requires listaDeVeiculos != null;
     //@ requires listaDeVeiculos.size() >= 0;
     //@ requires listaDeVeiculos.size() < Integer.MAX_VALUE;
-    //@ assignable \everything;
-    //@ ensures listaDeVeiculos != null;
+    //@ assignable listaDeVeiculos.objectState, java.io.FileWriter.estadoDosArquivos;
     //@ ensures listaDeVeiculos.size() == \old(listaDeVeiculos.size()) + 1;
     //@ ensures listaDeVeiculos.get(\old(listaDeVeiculos.size())) == veiculo;
     //@ signals_only Exception;
@@ -47,8 +46,7 @@ public interface IVeiculo {
     //@ public behavior
     //@ requires listaDeVeiculos != null;
     //@ requires listaDeVeiculos.size() >= 0;
-    //@ assignable \everything;
-    //@ ensures listaDeVeiculos == \old(listaDeVeiculos);
+    //@ assignable listaDeVeiculos.objectState, java.io.FileWriter.estadoDosArquivos;
     //@ ensures listaDeVeiculos.size() <= \old(listaDeVeiculos.size());
     //@ signals_only Exception;
     public abstract void removerVeiculo(String placa) throws Exception;
